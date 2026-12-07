@@ -242,6 +242,83 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-hei
   .cena .texto{background:linear-gradient(180deg,rgba(30,37,27,0),rgba(30,37,27,.88) 14%)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.sobe{opacity:1;transform:none}}
+
+/* ---------- Conheça a fábrica (vídeo) ---------- */
+.fabrica{position:relative;z-index:2;background:radial-gradient(90% 80% at 75% 50%,#2E3929 0%,#1E251B 60%,#181E16 100%);color:var(--gelo);padding:110px 0 150px;overflow:hidden}
+#fabrica-3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fabrica-grade{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.fabrica h2{font-size:clamp(32px,4vw,50px);margin:14px 0 18px}
+.fabrica .intro{color:var(--gelo-2);max-width:480px}
+.falas{list-style:none;margin:32px 0 0;display:grid;gap:4px;max-width:500px}
+.fala{position:relative;display:grid;grid-template-columns:54px 1fr;gap:14px;padding:14px 16px;border-radius:12px;cursor:pointer;transition:background .3s;overflow:hidden}
+.fala:hover{background:rgba(238,240,234,.04)}
+.fala .t{font-size:12px;color:var(--gelo-2);font-variant-numeric:tabular-nums;padding-top:3px}
+.fala b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;color:var(--gelo-2);transition:color .3s}
+.fala span{display:block;font-size:14px;color:var(--gelo-2);opacity:.75;max-height:0;overflow:hidden;transition:max-height .4s,opacity .4s}
+.fala::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:2px;background:rgba(238,240,234,.12)}
+.fala i{position:absolute;left:0;top:12px;width:2px;height:0;background:var(--madeira)}
+.fala.ativa{background:rgba(238,240,234,.05)}
+.fala.ativa b{color:var(--gelo)}
+.fala.ativa span{max-height:60px;opacity:1}
+.fabrica .botoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.fabrica-video{position:relative;display:flex;justify-content:center}
+.celular{position:relative;width:min(340px,80vw);aspect-ratio:9/16;border-radius:30px;padding:10px;background:linear-gradient(160deg,#3A4535,#151A13);box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06) inset}
+.celular .tela{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;background:#111 center/cover no-repeat}
+.celular .tela iframe,.celular .tela #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+.legenda-viva{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);background:var(--creme);color:var(--tinta);padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.3);white-space:nowrap;transition:opacity .3s}
+.chip-flut{position:absolute;background:rgba(30,37,27,.85);border:1px solid rgba(201,160,106,.35);color:var(--gelo);font-size:13px;font-weight:500;padding:8px 13px;border-radius:999px;backdrop-filter:blur(6px);display:flex;gap:8px;align-items:center}
+.chip-flut::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cor,var(--madeira))}
+.chip-flut.c1{left:2%;top:16%;--cor:#E3C696}
+.chip-flut.c2{right:0;top:34%;--cor:#B98256}
+.chip-flut.c3{left:4%;bottom:22%;--cor:var(--musgo)}
+.fabrica + .claro .beneficios{margin-top:-48px}
+
+/* ---------- Montagem em 3D ---------- */
+.montagem{display:grid;grid-template-columns:1.5fr 1fr;background:#fff;border-radius:22px;border:1px solid #ECE5D8;overflow:hidden;box-shadow:var(--sombra)}
+.palco3d{position:relative;min-height:560px;background:radial-gradient(80% 70% at 50% 40%,#FBF8F2 0%,#EFE8DB 100%);cursor:grab}
+.palco3d:active{cursor:grabbing}
+#montagem-3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.dica{position:absolute;left:18px;bottom:16px;font-size:12px;color:var(--tinta-2);background:rgba(255,255,255,.75);padding:6px 10px;border-radius:999px;display:flex;gap:6px;align-items:center;pointer-events:none}
+.dica svg{width:14px;height:14px}
+.etapa-atual{position:absolute;left:18px;top:16px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--verde);background:rgba(255,255,255,.8);padding:7px 11px;border-radius:8px;pointer-events:none}
+.painel3d{padding:36px 34px;display:flex;flex-direction:column;border-left:1px solid #ECE5D8}
+.abas3d{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px}
+.aba3d{border:1px solid #D9D0BF;background:transparent;padding:8px 13px;border-radius:999px;font:500 13px var(--sans);color:var(--tinta-2);cursor:pointer}
+.aba3d.ativa,.aba3d:hover{background:var(--floresta);border-color:var(--floresta);color:var(--gelo)}
+.painel3d .tipo{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--musgo);font-weight:600}
+.painel3d h3{font-size:28px;margin:8px 0 10px}
+.painel3d p{color:var(--tinta-2);font-size:15px}
+.passos{list-style:none;margin:22px 0 26px;display:grid;gap:6px;counter-reset:p}
+.passo{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:14px;color:var(--tinta-2);transition:background .2s,color .2s}
+.passo::before{content:counter(p);flex:0 0 26px;height:26px;border-radius:50%;border:1px solid #D9D0BF;display:grid;place-items:center;font-size:12px;font-weight:600;transition:all .25s}
+.passo:hover{background:#F6F2EA}
+.passo.feito{color:var(--tinta)}
+.passo.feito::before{background:var(--verde);border-color:var(--verde);color:#fff}
+.passo.atual{background:#F3EEE4;color:var(--tinta);font-weight:600}
+.m-acoes{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn-claro{border-color:#D9D0BF;color:var(--tinta);background:#fff}
+.btn-claro:hover{border-color:var(--tinta)}
+.m-preco{font-size:13px;color:var(--tinta-2);width:100%;margin-bottom:4px}
+.m-preco strong{font-size:22px;color:var(--tinta);margin-right:6px}
+.ver3d{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.92);color:var(--tinta);font-size:12px;font-weight:600;padding:7px 11px;border-radius:999px;display:flex;gap:6px;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,.12);cursor:pointer;border:0;font-family:var(--sans)}
+.ver3d:hover{background:var(--floresta);color:var(--gelo)}
+.ver3d svg{width:14px;height:14px}
+
+@media (max-width:1000px){
+  .fabrica-grade{grid-template-columns:1fr}
+  .fabrica-video{order:-1;margin-bottom:30px}
+  .montagem{grid-template-columns:1fr}
+  .palco3d{min-height:420px}
+  .painel3d{border-left:0;border-top:1px solid #ECE5D8}
+}
+@media (max-width:640px){
+  .fabrica{padding:80px 0 120px}
+  .chip-flut{display:none}
+  .legenda-viva{font-size:12px;white-space:normal;width:86%;text-align:center}
+  .palco3d{min-height:360px}
+  .painel3d{padding:26px 22px}
+  .fala{grid-template-columns:44px 1fr;padding:12px}
+}
 </style>
 <script type="importmap">
 { "imports": {
@@ -261,10 +338,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-hei
       <img src="https://acdn-us.mitiendanube.com/stores/001/449/801/themes/common/logo-1947758835-1711548033-00b739f40f718f61c5b0a19853e122dd1711548033-480-0.webp" alt="Repac Madeiras">
     </a>
     <nav class="menu">
+      <a href="#fabrica">A fábrica</a>
       <a href="#categorias">Categorias</a>
       <a href="#produtos">Produtos</a>
+      <a href="#montagem">Montagem 3D</a>
       <a href="#calculadora">Calcular ripas</a>
-      <a href="#personalizados">Para empresas</a>
       <a href="#processo">Quem somos</a>
     </nav>
     <div class="topo-acoes">
@@ -337,6 +415,37 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-hei
     </section>
   </div>
 
+  <section class="fabrica" id="fabrica">
+    <canvas id="fabrica-3d" aria-hidden="true"></canvas>
+    <div class="wrap fabrica-grade">
+      <div class="sobe">
+        <span class="eyebrow">Conheça a fábrica</span>
+        <h2>Uma fábrica inteira de madeira, em Suzano/SP.</h2>
+        <p class="intro">Em 30 segundos, a nossa equipe mostra de onde saem as peças que chegam à sua casa. Toque numa frase para ir direto àquela parte.</p>
+        <ol class="falas" id="falas">
+          <li class="fala ativa" data-t="0" data-forma="0"><i></i><span class="t">0:00</span><div><b>Aqui em Suzano/SP</b><span>Uma empresa especializada em madeira para decoração, ripas e jardinagem.</span></div></li>
+          <li class="fala" data-t="6.5" data-forma="1"><i></i><span class="t">0:06</span><div><b>Pinus e eucalipto</b><span>Produzimos nas duas madeiras, cada uma para o uso certo.</span></div></li>
+          <li class="fala" data-t="12.7" data-forma="2"><i></i><span class="t">0:12</span><div><b>Portfólio completo</b><span>Presentes, decoração e ripas de vários tamanhos.</span></div></li>
+          <li class="fala" data-t="20.5" data-forma="3"><i></i><span class="t">0:20</span><div><b>Sob medida</b><span>Precisa produzir algo em madeira? Fale com a gente.</span></div></li>
+          <li class="fala" data-t="24.8" data-forma="4"><i></i><span class="t">0:24</span><div><b>Seu fornecedor</b><span>Do varejo ao atacado, direto da fábrica.</span></div></li>
+        </ol>
+        <div class="botoes">
+          <button class="btn btn-acao" id="som">Assistir com som <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+          <a class="btn btn-linha" href="https://wa.me/5511974298461?text=Ol%C3%A1%2C%20vi%20o%20v%C3%ADdeo%20da%20f%C3%A1brica%20e%20quero%20um%20or%C3%A7amento" target="_blank" rel="noopener">Pedir orçamento</a>
+        </div>
+      </div>
+      <div class="fabrica-video">
+        <span class="chip-flut c1">Pinus</span>
+        <span class="chip-flut c2">Eucalipto</span>
+        <span class="chip-flut c3">Pronta entrega</span>
+        <div class="celular">
+          <div class="tela" style="background-image:url('https://i.ytimg.com/vi/0-L-z4g0ReM/hqdefault.jpg')"><div id="yt"></div></div>
+          <div class="legenda-viva" id="legenda-viva">Aqui em Suzano/SP</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div class="claro">
     <div class="wrap">
       <div class="beneficios">
@@ -377,6 +486,39 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-hei
           <button class="filtro" data-f="presentes">Presentes</button>
         </div>
         <div class="produtos" id="lista-produtos"></div>
+      </div>
+    </section>
+
+    <section class="secao" id="montagem" style="padding-top:0">
+      <div class="wrap">
+        <div class="secao-topo sobe">
+          <div><span class="eyebrow">Montagem em 3D</span><h2>Veja como cada peça é feita</h2></div>
+          <p>Gire a peça com o dedo ou o mouse e acompanhe cada etapa, da primeira tábua até a peça pronta no seu ambiente.</p>
+        </div>
+        <div class="montagem sobe">
+          <div class="palco3d">
+            <canvas id="montagem-3d" aria-label="Peça em 3D sendo montada"></canvas>
+            <span class="etapa-atual" id="m-etapa">Etapa 1</span>
+            <span class="dica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Arraste para girar</span>
+          </div>
+          <div class="painel3d">
+            <div class="abas3d" id="abas3d">
+              <button class="aba3d ativa" data-m="cachepot">Cachepot</button>
+              <button class="aba3d" data-m="painel">Painel ripado</button>
+              <button class="aba3d" data-m="jardim">Jardim vertical</button>
+              <button class="aba3d" data-m="vinho">Caixa de vinho</button>
+            </div>
+            <span class="tipo" id="m-tipo"></span>
+            <h3 id="m-nome"></h3>
+            <p id="m-desc"></p>
+            <ol class="passos" id="m-passos"></ol>
+            <div class="m-acoes">
+              <div class="m-preco" id="m-preco"></div>
+              <a class="btn btn-acao" id="m-comprar" href="#">Comprar</a>
+              <button class="btn btn-claro" id="m-replay">Montar de novo</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -503,11 +645,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-hei
 const CDN='https://acdn-us.mitiendanube.com/stores/001/449/801/products/';
 const LOJA='https://www.repacmadeiras.com.br/produtos/';
 const produtos=[
- {f:'ripas',t:'Ripas de pinus',n:'Kit 40 ripas de pinus 2 × 1 cm',m:'Painel ripado e artesanato',p:49.90,de:58.90,img:'175000226008acb6f62b18b2f75cf108-b83caafc1051934e8c17187291062465',u:'40-ripas-de-madeira-pinus-2x1-cm-kit-para-painel-ripado-e-artesanato-0gzu7/'},
+ {f:'ripas',t:'Ripas de pinus',n:'Kit 40 ripas de pinus 2 × 1 cm',m:'Painel ripado e artesanato',m3d:'painel',p:49.90,de:58.90,img:'175000226008acb6f62b18b2f75cf108-b83caafc1051934e8c17187291062465',u:'40-ripas-de-madeira-pinus-2x1-cm-kit-para-painel-ripado-e-artesanato-0gzu7/'},
  {f:'ripas',t:'Ripas de pinus',n:'Kit 50 ripas de pinus 3 × 0,5 × 100 cm',m:'Madeira fina para painel ripado',p:85.99,img:'26101837fb0ffee1b408d4ca2287261a-b30a68552245c89cad17127519188804',u:'50-ripas-de-pinus-3x05x100-cm-madeira-fina-para-painel-ripado-e-artesanato-diy-j1d20/'},
- {f:'ripas',t:'Painéis',n:'Placa de painel ripado de pinus',m:'50 × 50 cm · módulo para parede',p:16.90,img:'d76dfc9c7fdcf5090f68ed9e4647a848-05c8cf3730cdcb3c7a17398199822591',u:'1-placa-ripada-madeira-pinus-3-05-50/'},
+ {f:'ripas',t:'Painéis',n:'Placa de painel ripado de pinus',m:'50 × 50 cm · módulo para parede',m3d:'painel',p:16.90,img:'d76dfc9c7fdcf5090f68ed9e4647a848-05c8cf3730cdcb3c7a17398199822591',u:'1-placa-ripada-madeira-pinus-3-05-50/'},
  {f:'ripas',t:'Ripas de pinus',n:'Kit 10 ripas de pinus 4 × 2 cm',m:'Estrutural para móveis',p:58.90,img:'8634419681f5138a3b902fe480f1fe3c-d48f3c6720df54b2a217225172596634',u:'10-ripas-de-pinus-4x2-cm-madeira-estrutural-para-moveis-diy-e-decoracao-tzkfq/'},
- {f:'jardim',t:'Jardim',n:'Cachepot ripado de pinus com rodízios',m:'35 × 35 × 37 cm',p:140.90,img:'mokker-15-1238c306b235f3273a17193585325418',u:'cachepot-vaso-de-madeira-de-pinus-vazado-com-rodas-decoracao-de-jardim-35x35x37cm/'},
+ {f:'jardim',t:'Jardim',n:'Cachepot ripado de pinus com rodízios',m:'35 × 35 × 37 cm',m3d:'cachepot',p:140.90,img:'mokker-15-1238c306b235f3273a17193585325418',u:'cachepot-vaso-de-madeira-de-pinus-vazado-com-rodas-decoracao-de-jardim-35x35x37cm/'},
+ {f:'jardim',t:'Jardim vertical',n:'Painel treliça com 3 cachepots',m:'50 × 50 cm · pronto para pendurar',m3d:'jardim',p:69.90,img:'design-sem-nome-7982e85209df1fa2d217564069523714',u:'painel-trelica-jardim-vertical-de-madeira-com-3-cachepots-50x50cm-pewwq/'},
  {f:'jardim',t:'Jardim',n:'Kit 4 treliças de pinus',m:'60 × 40 cm · jardim vertical',p:58.90,img:'9766e3b3015319265e064ea092b4a8c7-c9c383da50cff86d5f17550244718653',u:'kit-4-trelicas-de-madeira-pinus-60x40cm-painel-ripado-para-jardim-vertical-suporte-de-plantas-e-horta-24r59/'},
  {f:'jardim',t:'Jardim · eucalipto tratado',n:'Painel de eucalipto para jardim vertical',m:'100 × 50 cm · área externa',p:89.90,img:'2-fb509dd2c925a642e117837043541716',u:'painel-de-flores-p-parede-eucalipto-100x50/'},
  {f:'jardim',t:'Jardim',n:'Jardineira móvel de pinus com rodízios',m:'60 × 20 cm',p:137.90,img:'cachepot-com-rodizio-1024-a7a40f5e77141779db17726347954874',u:'cachepot-pinus-rodizio-60x20cm-jardineira-movel-para-plantas-vaso-de-chao-retangular-iv2i3/'},
@@ -516,7 +659,7 @@ const produtos=[
  {f:'casa',t:'Decoração',n:'Prateleira montessoriana de pinus',m:'64 cm · livros e temperos',p:60.90,img:'repacc-c444d0cc49ba99ebd017755899479618',u:'prateleira-montessoriana-de-parede-em-madeira-pinus/'},
  {f:'casa',t:'Organização',n:'Kit 3 caixas organizadoras P/M/G',m:'Pinus natural',p:97.40,img:'2c38d2cd218fb63d4af2ff7e80bcbc4c-ad2fb5c689c7448e7f17256276650930',u:'kit-3-caixas-organizadoras-de-madeira-pinus-p-m-g-decoracao-e-armazenamento-h4cbs/'},
  {f:'presentes',t:'Presentes',n:'Cesta gourmet para vinho, queijos e taças',m:'Pinus · presente',p:64.90,img:'_caixa-de-vinho-e-tacas-sku-1071-3169c1a19f656abda217588228304426',u:'cesta-de-presente-gourmet-de-pinus-com-suporte-para-vinho-queijos-e-tacas/'},
- {f:'presentes',t:'Presentes',n:'Caixa premium para vinho com tampa deslizante',m:'1 garrafa',p:52.90,img:'1-foto-1-cf0ef2b99bed1c796c17945909260647',u:'caixa-para-2-vinhos1/'},
+ {f:'presentes',t:'Presentes',n:'Caixa premium para vinho com tampa deslizante',m:'1 garrafa',m3d:'vinho',p:52.90,img:'1-foto-1-cf0ef2b99bed1c796c17945909260647',u:'caixa-para-2-vinhos1/'},
  {f:'presentes',t:'Mesa posta',n:'Bandeja de pinus para cerveja e petiscos',m:'Rústica',p:40.90,img:'cesta-ripada-oval-sem-sisal-sku1058-2-1-3c9359dbc1dcfb592e17848245792565',u:'bandeja-pra-servir-petiscos/'},
  {f:'presentes',t:'Atacado',n:'Kit 10 bolachas de pinus 30 cm',m:'Base para bolo e tábua de frios',p:256.90,img:'708d1c7849b596d0cbf481e53d44be29-8f0aed3bf593d838ba17466243477898',u:'kit-10-bolachas-pinus-30cm-atacado-base-redonda-para-bolo-tabua-de-frios-servir-e-artesanato-o6ehs/'},
 ];
@@ -528,12 +671,18 @@ function desenhar(filtro){
   lista.innerHTML=itens.map(x=>{
     const off=x.de?Math.round((1-x.p/x.de)*100):0;
     return `<a class="produto" href="${LOJA+x.u}">
-      <div class="foto"><img loading="lazy" src="${CDN+x.img}-640-0.webp" alt="${x.n}">${off?`<span class="selo oferta">${off}% OFF</span>`:''}</div>
+      <div class="foto"><img loading="lazy" src="${CDN+x.img}-640-0.webp" alt="${x.n}">${off?`<span class="selo oferta">${off}% OFF</span>`:''}${x.m3d?`<button class="ver3d" data-m="${x.m3d}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>Ver em 3D</button>`:''}</div>
       <div class="info"><span class="tipo">${x.t}</span><h3>${x.n}</h3><span class="medida">${x.m}</span>
       <div class="preco">${x.de?`<span class="de">${brl(x.de)}</span>`:''}<strong>${brl(x.p)}</strong>
       <span class="pix">${brl(x.p*.95)} no Pix</span><span class="parc">${parcelas(x.p)}</span></div></div></a>`}).join('');
 }
 desenhar('todos');
+document.getElementById('lista-produtos').addEventListener('click',e=>{
+  const b=e.target.closest('.ver3d');if(!b)return;
+  e.preventDefault();
+  window.abrirMontagem&&window.abrirMontagem(b.dataset.m);
+  document.getElementById('montagem').scrollIntoView({behavior:'smooth'});
+});
 document.getElementById('filtros').addEventListener('click',e=>{
   const b=e.target.closest('.filtro');if(!b)return;
   document.querySelectorAll('.filtro').forEach(x=>x.classList.toggle('ativo',x===b));
@@ -562,6 +711,9 @@ const topo=$('topo');
 addEventListener('scroll',()=>topo.classList.toggle('cheio',scrollY>40),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visivel');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.sobe').forEach(el=>io.observe(el));
+// reserva: confere também na rolagem (alguns navegadores atrasam o observador)
+function revelar(){document.querySelectorAll('.sobe:not(.visivel)').forEach(el=>{const b=el.getBoundingClientRect();if(b.top<innerHeight*0.92&&b.bottom>0)el.classList.add('visivel')})}
+addEventListener('scroll',revelar,{passive:true});addEventListener('load',revelar);revelar();
 </script>
 
 <script type="module">
@@ -714,5 +866,7 @@ function quadro(){
 }
 quadro();
 </script>
+<script src="fabrica-video.js"></script>
+<script type="module" src="montagem-3d.js"></script>
 </body>
 </html>
