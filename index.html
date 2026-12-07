@@ -261,16 +261,16 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-hei
 .fala.ativa b{color:var(--gelo)}
 .fala.ativa span{max-height:60px;opacity:1}
 .fabrica .botoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.fabrica-video{position:relative;display:flex;justify-content:center}
+.fabrica-video{position:relative;display:flex;justify-content:center;padding-bottom:64px}
 .celular{position:relative;width:min(340px,80vw);aspect-ratio:9/16;border-radius:30px;padding:10px;background:linear-gradient(160deg,#3A4535,#151A13);box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06) inset}
 .celular .tela{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;background:#111 center/cover no-repeat}
 .celular .tela iframe,.celular .tela #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
-.legenda-viva{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);background:var(--creme);color:var(--tinta);padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.3);white-space:nowrap;transition:opacity .3s}
-.chip-flut{position:absolute;background:rgba(30,37,27,.85);border:1px solid rgba(201,160,106,.35);color:var(--gelo);font-size:13px;font-weight:500;padding:8px 13px;border-radius:999px;backdrop-filter:blur(6px);display:flex;gap:8px;align-items:center}
+.legenda-viva{position:absolute;left:50%;top:calc(100% + 18px);transform:translateX(-50%);background:var(--creme);color:var(--tinta);padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.3);white-space:nowrap;transition:opacity .3s}
+.chip-flut{position:absolute;background:rgba(30,37,27,.85);border:1px solid rgba(201,160,106,.35);color:var(--gelo);font-size:13px;font-weight:500;padding:8px 13px;border-radius:999px;backdrop-filter:blur(6px);display:flex;gap:8px;align-items:center;z-index:3;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .chip-flut::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cor,var(--madeira))}
-.chip-flut.c1{left:2%;top:16%;--cor:#E3C696}
-.chip-flut.c2{right:0;top:34%;--cor:#B98256}
-.chip-flut.c3{left:4%;bottom:22%;--cor:var(--musgo)}
+.chip-flut.c1{right:calc(100% + 16px);top:14%;--cor:#E3C696}
+.chip-flut.c2{left:calc(100% + 16px);top:38%;--cor:#B98256}
+.chip-flut.c3{right:calc(100% + 16px);bottom:18%;--cor:var(--musgo)}
 .fabrica + .claro .beneficios{margin-top:-48px}
 
 /* ---------- Montagem em 3D ---------- */
@@ -435,10 +435,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-hei
         </div>
       </div>
       <div class="fabrica-video">
-        <span class="chip-flut c1">Pinus</span>
-        <span class="chip-flut c2">Eucalipto</span>
-        <span class="chip-flut c3">Pronta entrega</span>
         <div class="celular">
+          <span class="chip-flut c1">Pinus</span>
+          <span class="chip-flut c2">Eucalipto</span>
+          <span class="chip-flut c3">Pronta entrega</span>
           <div class="tela" style="background-image:url('https://i.ytimg.com/vi/0-L-z4g0ReM/hqdefault.jpg')"><div id="yt"></div></div>
           <div class="legenda-viva" id="legenda-viva">Aqui em Suzano/SP</div>
         </div>
