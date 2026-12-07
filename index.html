@@ -51,6 +51,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-hei
 /* Faixa de prévia */
 .previa{position:fixed;left:16px;bottom:16px;z-index:60;background:rgba(30,37,27,.92);color:var(--gelo-2);font-size:12px;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(6px)}
 .previa b{color:var(--gelo)}
+.previa a{color:var(--madeira);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.menu .menu-loja{color:var(--floresta);background:var(--madeira);padding:6px 14px;border-radius:999px;margin:-6px 0}
+.menu .menu-loja:hover{color:var(--floresta);background:var(--gelo)}
 
 /* Topo */
 .topo{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
@@ -329,7 +332,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-hei
 </head>
 <body>
 
-<div class="previa"><b>Prévia do novo site</b> · versão para avaliação · as compras continuam na loja atual</div>
+<div class="previa"><b>Prévia do novo site</b> · versão para avaliação · <a href="loja.html">ver prévia da loja →</a></div>
 
 <header class="topo" id="topo">
   <div class="avisos">Primeira compra: <b>10% OFF</b> com o cupom <b>REPAC10</b> · Até 6x sem juros acima de R$150</div>
@@ -344,6 +347,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-hei
       <a href="#montagem">Montagem 3D</a>
       <a href="#calculadora">Calcular ripas</a>
       <a href="#processo">Quem somos</a>
+      <a class="menu-loja" href="loja.html">Ver a loja →</a>
     </nav>
     <div class="topo-acoes">
       <a class="icone-btn" href="https://www.repacmadeiras.com.br/search/" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
