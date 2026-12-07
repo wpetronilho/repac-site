@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repac Madeiras · Prévia do novo site</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Prévia do novo site da Repac Madeiras — peças em pinus e eucalipto reflorestado, direto da fábrica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Cores da marca Repac, reorganizadas por função */
+  --floresta:#1E251B;      /* fundo escuro principal */
+  --floresta-2:#273024;    /* fundo escuro secundário */
+  --verde:#53614C;         /* verde Repac (cor-mãe) */
+  --musgo:#8E9B80;         /* verde claro para detalhes */
+  --creme:#F5F1E9;         /* fundo claro */
+  --areia:#E9E1D3;         /* cartões e divisórias */
+  --madeira:#C9A06A;       /* tom de pinus */
+  --laranja:#D2703F;       /* laranja Repac: só para ação (comprar, botões) */
+  --laranja-2:#B95E31;
+  --tinta:#1F241D;         /* texto sobre claro */
+  --tinta-2:#5A6155;       /* texto secundário sobre claro */
+  --gelo:#EEF0EA;          /* texto sobre escuro */
+  --gelo-2:#AEB6A6;        /* texto secundário sobre escuro */
+  --raio:14px;
+  --sombra:0 1px 2px rgba(30,37,27,.06),0 8px 24px rgba(30,37,27,.08);
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:110px}
+body{font-family:var(--sans);color:var(--tinta);background:var(--floresta);-webkit-font-smoothing:antialiased;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,100% - 48px);margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.1}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--musgo)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;padding:14px 22px;border-radius:999px;transition:transform .2s,background .2s,border-color .2s;cursor:pointer;border:1px solid transparent}
+.btn:hover{transform:translateY(-1px)}
+.btn-acao{background:var(--laranja);color:#fff}
+.btn-acao:hover{background:var(--laranja-2)}
+.btn-linha{border-color:rgba(238,240,234,.35);color:var(--gelo)}
+.btn-linha:hover{border-color:var(--gelo)}
+.btn-escuro{background:var(--floresta);color:var(--gelo)}
+.btn svg{width:18px;height:18px}
+
+/* Faixa de prévia */
+.previa{position:fixed;left:16px;bottom:16px;z-index:60;background:rgba(30,37,27,.92);color:var(--gelo-2);font-size:12px;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+.previa b{color:var(--gelo)}
+
+/* Topo */
+.topo{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+.topo.cheio{background:rgba(30,37,27,.9);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.avisos{background:var(--verde);color:var(--gelo);font-size:13px;text-align:center;padding:7px 12px}
+.avisos b{font-weight:600}
+.topo-linha{display:flex;align-items:center;gap:28px;height:72px}
+.marca{display:flex;align-items:center;gap:10px}
+.marca img{height:34px;filter:brightness(0) invert(1)}
+.menu{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:500;color:var(--gelo-2)}
+.menu a:hover{color:var(--gelo)}
+.topo-acoes{display:flex;gap:10px;align-items:center}
+.icone-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--gelo);border:1px solid rgba(238,240,234,.2)}
+.icone-btn:hover{border-color:var(--gelo)}
+.icone-btn svg{width:19px;height:19px}
+.so-celular{display:none}
+
+/* Palco 3D */
+#palco{position:fixed;inset:0;z-index:0;pointer-events:none}
+.historia{position:relative;z-index:1}
+.cena{min-height:100vh;display:flex;align-items:center;padding:140px 0 80px}
+.cena .texto{max-width:560px;color:var(--gelo)}
+.cena[data-lado="direita"] .texto{margin-left:auto}
+.cena h1{font-size:clamp(42px,6vw,78px);margin:18px 0 22px}
+.cena h2{font-size:clamp(32px,4.2vw,52px);margin:16px 0 18px}
+.cena p{color:var(--gelo-2);font-size:17px;max-width:460px}
+.cena .botoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.numeros{display:flex;gap:36px;margin-top:48px;padding-top:28px;border-top:1px solid rgba(238,240,234,.12)}
+.numeros strong{display:block;font-family:var(--serif);font-size:30px;font-weight:500;color:var(--gelo)}
+.numeros span{font-size:13px;color:var(--gelo-2)}
+.etapas{list-style:none;margin-top:28px;display:grid;gap:14px}
+.etapas li{display:flex;gap:14px;align-items:flex-start;color:var(--gelo-2);font-size:15px}
+.etapas li b{color:var(--gelo);display:block;font-weight:600}
+.etapas .n{flex:0 0 32px;height:32px;border-radius:50%;border:1px solid rgba(201,160,106,.5);color:var(--madeira);display:grid;place-items:center;font-size:13px;font-weight:600}
+.rolar{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);color:var(--gelo-2);font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px}
+.rolar i{width:1px;height:38px;background:linear-gradient(var(--gelo-2),transparent);animation:desce 1.8s infinite}
+@keyframes desce{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* Seções claras */
+.claro{position:relative;z-index:2;background:var(--creme)}
+.secao{padding:96px 0}
+.secao-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px}
+.secao-topo h2{font-size:clamp(30px,3.4vw,44px);margin-top:10px}
+.secao-topo .eyebrow{color:var(--verde)}
+.secao-topo p{color:var(--tinta-2);max-width:440px}
+.link-seta{font-weight:600;font-size:15px;color:var(--verde);white-space:nowrap;display:inline-flex;gap:8px;align-items:center}
+.link-seta:hover{color:var(--tinta)}
+
+/* Benefícios */
+.beneficios{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:var(--raio);box-shadow:var(--sombra);margin-top:-48px;position:relative}
+.beneficio{display:flex;gap:14px;align-items:center;padding:22px 24px}
+.beneficio+.beneficio{border-left:1px solid var(--areia)}
+.beneficio svg{flex:0 0 26px;width:26px;height:26px;color:var(--verde)}
+.beneficio b{display:block;font-size:14px}
+.beneficio span{font-size:13px;color:var(--tinta-2)}
+
+/* Categorias */
+.categorias{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:260px 260px;gap:16px}
+.categoria{position:relative;border-radius:var(--raio);overflow:hidden;background:var(--areia);color:#fff;isolation:isolate}
+.categoria:first-child{grid-row:span 2}
+.categoria img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.categoria::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(20,26,18,.78));z-index:1}
+.categoria:hover img{transform:scale(1.05)}
+.categoria .rotulo{position:absolute;left:22px;right:22px;bottom:20px;z-index:2}
+.categoria h3{font-size:24px}
+.categoria span{font-size:13px;opacity:.85}
+
+/* Produtos */
+.produtos{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.produto{background:#fff;border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s;border:1px solid #ECE5D8}
+.produto:hover{box-shadow:var(--sombra);transform:translateY(-3px)}
+.produto .foto{aspect-ratio:1;background:#F2EEE6;position:relative;overflow:hidden}
+.produto .foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.produto:hover .foto img{transform:scale(1.04)}
+.selo{position:absolute;top:12px;left:12px;background:var(--floresta);color:var(--gelo);font-size:11px;font-weight:600;padding:5px 9px;border-radius:6px;letter-spacing:.03em}
+.selo.oferta{background:var(--laranja);color:#fff}
+.produto .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.produto .tipo{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--musgo);font-weight:600}
+.produto h3{font-family:var(--sans);font-size:15px;font-weight:500;line-height:1.35;color:var(--tinta)}
+.produto .medida{font-size:13px;color:var(--tinta-2)}
+.preco{margin-top:auto;padding-top:10px}
+.preco .de{font-size:13px;color:var(--tinta-2);text-decoration:line-through;margin-right:6px}
+.preco strong{font-size:20px;font-weight:700}
+.preco .pix{display:block;font-size:13px;color:var(--verde);font-weight:600}
+.preco .parc{display:block;font-size:12px;color:var(--tinta-2)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filtro{border:1px solid #D9D0BF;background:transparent;padding:9px 16px;border-radius:999px;font:500 14px var(--sans);color:var(--tinta-2);cursor:pointer}
+.filtro.ativo,.filtro:hover{background:var(--floresta);border-color:var(--floresta);color:var(--gelo)}
+
+/* Calculadora */
+.calc-bloco{background:var(--floresta);color:var(--gelo);border-radius:22px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.calc-texto{padding:56px}
+.calc-texto h2{font-size:clamp(30px,3.2vw,42px);margin:12px 0 16px}
+.calc-texto p{color:var(--gelo-2)}
+.calc-form{padding:44px 56px;background:var(--floresta-2);display:grid;gap:18px;align-content:center}
+.campo label{display:flex;justify-content:space-between;font-size:13px;color:var(--gelo-2);margin-bottom:8px}
+.campo label output{color:var(--gelo);font-weight:600}
+.campo input[type=range]{width:100%;accent-color:var(--madeira)}
+.campo select{width:100%;background:var(--floresta);color:var(--gelo);border:1px solid rgba(238,240,234,.18);border-radius:10px;padding:11px 12px;font:500 14px var(--sans)}
+.resultado{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.resultado div{background:rgba(238,240,234,.06);border:1px solid rgba(238,240,234,.08);border-radius:12px;padding:16px}
+.resultado strong{font-family:var(--serif);font-size:34px;font-weight:500;color:var(--madeira);display:block;line-height:1}
+.resultado span{font-size:12px;color:var(--gelo-2)}
+.calc-nota{font-size:12px;color:var(--gelo-2)}
+
+/* Processo / valores */
+.valores{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.valor{padding:28px 24px;border-top:2px solid var(--verde);background:#fff;border-radius:0 0 var(--raio) var(--raio)}
+.valor .n{font-family:var(--serif);font-size:15px;color:var(--musgo)}
+.valor h3{font-size:22px;margin:10px 0 8px}
+.valor p{font-size:14px;color:var(--tinta-2)}
+
+/* Avaliações */
+.avaliacoes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.avaliacao{background:#fff;border-radius:var(--raio);padding:28px;border:1px solid #ECE5D8}
+.estrelas{color:var(--madeira);letter-spacing:3px;font-size:15px}
+.avaliacao p{margin:14px 0 18px;font-size:15px}
+.avaliacao b{font-size:14px}
+.avaliacao span{font-size:13px;color:var(--tinta-2);display:block}
+
+/* Personalizados */
+.personalizados{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-radius:22px;overflow:hidden;background:var(--areia)}
+.personalizados .foto{min-height:420px;background:#cbbfa9 center/cover no-repeat}
+.personalizados .txt{padding:56px}
+.personalizados h2{font-size:clamp(30px,3.2vw,42px);margin:12px 0 16px}
+.personalizados ul{list-style:none;margin:22px 0 30px;display:grid;gap:10px}
+.personalizados li{display:flex;gap:10px;font-size:15px;color:var(--tinta-2)}
+.personalizados li::before{content:"";flex:0 0 8px;height:8px;margin-top:8px;border-radius:2px;background:var(--verde)}
+
+/* Rodapé */
+.rodape{position:relative;z-index:2;background:var(--floresta);color:var(--gelo-2);padding:72px 0 36px;font-size:14px}
+.rodape-grade{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
+.rodape h4{color:var(--gelo);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;font-weight:600}
+.rodape ul{list-style:none;display:grid;gap:9px}
+.rodape a:hover{color:var(--gelo)}
+.rodape .marca img{height:30px}
+.news{display:flex;margin-top:18px;border:1px solid rgba(238,240,234,.18);border-radius:999px;overflow:hidden}
+.news input{flex:1;background:transparent;border:0;color:var(--gelo);padding:12px 16px;font:14px var(--sans);min-width:0}
+.news button{background:var(--laranja);color:#fff;border:0;padding:0 18px;font:600 14px var(--sans);cursor:pointer}
+.rodape-base{margin-top:56px;padding-top:24px;border-top:1px solid rgba(238,240,234,.1);display:flex;justify-content:space-between;gap:20px;font-size:12px;flex-wrap:wrap}
+.whats{position:fixed;right:20px;bottom:20px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.whats svg{width:28px;height:28px;color:#fff}
+
+/* Aparecer ao rolar */
+.sobe{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.sobe.visivel{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .menu{display:none}
+  .so-celular{display:grid}
+  .beneficios{grid-template-columns:repeat(2,1fr)}
+  .beneficio:nth-child(3){border-left:0}
+  .beneficio:nth-child(n+3){border-top:1px solid var(--areia)}
+  .produtos{grid-template-columns:repeat(2,1fr)}
+  .categorias{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .categoria{min-height:220px}
+  .categoria:first-child{grid-row:auto;grid-column:span 2;min-height:280px}
+  .valores{grid-template-columns:repeat(2,1fr)}
+  .avaliacoes{grid-template-columns:1fr}
+  .calc-bloco,.personalizados{grid-template-columns:1fr}
+  .rodape-grade{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  .avisos{font-size:12px}
+  .topo-linha{height:62px}
+  .marca img{height:28px}
+  .cena{padding:120px 0 60px;align-items:flex-end;min-height:100svh}
+  .cena .texto{background:linear-gradient(180deg,rgba(30,37,27,0),rgba(30,37,27,.75) 18%);padding-top:30px}
+  .numeros{gap:18px}
+  .numeros strong{font-size:20px}
+  .numeros span{font-size:12px}
+  .secao{padding:64px 0}
+  .secao-topo{flex-direction:column;align-items:flex-start}
+  .produtos{gap:12px}
+  .produto .info{padding:12px}
+  .produto h3{font-size:14px}
+  .preco strong{font-size:17px}
+  .categorias{grid-template-columns:1fr}
+  .categoria:first-child{grid-column:auto}
+  .beneficios{grid-template-columns:1fr}
+  .beneficio+.beneficio{border-left:0;border-top:1px solid var(--areia)}
+  .valores{grid-template-columns:1fr}
+  .calc-texto,.calc-form,.personalizados .txt{padding:32px 24px}
+  .personalizados .foto{min-height:260px}
+  .rodape-grade{grid-template-columns:1fr}
+  .previa{left:12px;bottom:12px;right:84px;font-size:11px;padding:6px 10px}
+  .cena h1{font-size:38px}
+  .cena .texto{background:linear-gradient(180deg,rgba(30,37,27,0),rgba(30,37,27,.88) 14%)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.sobe{opacity:1;transform:none}}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<div class="previa"><b>Prévia do novo site</b> · versão para avaliação · as compras continuam na loja atual</div>
+
+<header class="topo" id="topo">
+  <div class="avisos">Primeira compra: <b>10% OFF</b> com o cupom <b>REPAC10</b> · Até 6x sem juros acima de R$150</div>
+  <div class="wrap topo-linha">
+    <a class="marca" href="#inicio" aria-label="Repac Madeiras">
+      <img src="https://acdn-us.mitiendanube.com/stores/001/449/801/themes/common/logo-1947758835-1711548033-00b739f40f718f61c5b0a19853e122dd1711548033-480-0.webp" alt="Repac Madeiras">
+    </a>
+    <nav class="menu">
+      <a href="#categorias">Categorias</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#calculadora">Calcular ripas</a>
+      <a href="#personalizados">Para empresas</a>
+      <a href="#processo">Quem somos</a>
+    </nav>
+    <div class="topo-acoes">
+      <a class="icone-btn" href="https://www.repacmadeiras.com.br/search/" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="icone-btn" href="https://www.repacmadeiras.com.br/account/login/" aria-label="Minha conta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="icone-btn" href="https://www.repacmadeiras.com.br/comprar/" aria-label="Carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1"/><circle cx="18" cy="20.5" r="1"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<canvas id="palco" aria-hidden="true"></canvas>
+
+<main>
+  <div class="historia">
+    <section class="cena" id="inicio" data-forma="0">
+      <div class="wrap">
+        <div class="texto sobe">
+          <span class="eyebrow">Fábrica própria · Suzano/SP · desde 2010</span>
+          <h1>Madeira natural, direto da fábrica para o seu espaço.</h1>
+          <p>Ripas, painéis, cachepots, caixas e peças de decoração em pinus e eucalipto reflorestado. Cortadas, aplainadas e lixadas na nossa fábrica.</p>
+          <div class="botoes">
+            <a class="btn btn-acao" href="#produtos">Ver produtos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-linha" href="https://wa.me/5511974298461?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Repac" target="_blank" rel="noopener">Falar com a fábrica</a>
+          </div>
+          <div class="numeros">
+            <div><strong>+20 mil</strong><span>lares atendidos</span></div>
+            <div><strong>100%</strong><span>madeira reflorestada</span></div>
+            <div><strong>Brasil</strong><span>enviamos para todo o país</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="rolar">Role<i></i></div>
+    </section>
+
+    <section class="cena" data-forma="1" data-lado="esquerda">
+      <div class="wrap">
+        <div class="texto sobe">
+          <span class="eyebrow">Ripas e painéis</span>
+          <h2>Cada ripa sai pronta para virar parede.</h2>
+          <p>Medidas padronizadas, madeira bem lixada e sem farpas. Monte painéis ripados, cabeceiras e revestimentos com acabamento de marcenaria.</p>
+          <div class="botoes"><a class="btn btn-linha" href="https://www.repacmadeiras.com.br/ripas-e-sarrafos/fardo-de-pinus/">Ver ripas de pinus</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cena" data-forma="2" data-lado="esquerda">
+      <div class="wrap">
+        <div class="texto sobe">
+          <span class="eyebrow">Jardim e ar livre</span>
+          <h2>Cachepots e treliças que aguentam o dia a dia.</h2>
+          <p>Eucalipto tratado para área externa, rodízios para mover as plantas com facilidade e painéis para jardim vertical.</p>
+          <div class="botoes"><a class="btn btn-linha" href="https://www.repacmadeiras.com.br/jardim/">Ver jardim e ar livre</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cena" data-forma="3" data-lado="esquerda">
+      <div class="wrap">
+        <div class="texto sobe">
+          <span class="eyebrow">Como fazemos</span>
+          <h2>Do tronco à peça acabada, em quatro etapas.</h2>
+          <ol class="etapas">
+            <li><span class="n">1</span><div><b>Seleção</b>Separamos a madeira de melhor qualidade.</div></li>
+            <li><span class="n">2</span><div><b>Corte</b>Cortes precisos, na medida de cada projeto.</div></li>
+            <li><span class="n">3</span><div><b>Aplainagem</b>Superfícies retas e uniformes.</div></li>
+            <li><span class="n">4</span><div><b>Lixamento</b>Acabamento liso, pronto para usar.</div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="claro">
+    <div class="wrap">
+      <div class="beneficios">
+        <div class="beneficio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><div><b>Até 6x sem juros</b><span>em compras acima de R$150</span></div></div>
+        <div class="beneficio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 3 12l9 9 9-9z"/><path d="m8 12 4-4 4 4-4 4z"/></svg><div><b>5% OFF no Pix</b><span>desconto aplicado na hora</span></div></div>
+        <div class="beneficio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg><div><b>Envio para todo o Brasil</b><span>despacho direto da fábrica</span></div></div>
+        <div class="beneficio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Compra segura</b><span>site protegido e nota fiscal</span></div></div>
+      </div>
+    </div>
+
+    <section class="secao" id="categorias">
+      <div class="wrap">
+        <div class="secao-topo sobe">
+          <div><span class="eyebrow">Categorias</span><h2>Encontre pelo que você vai fazer</h2></div>
+          <a class="link-seta" href="https://www.repacmadeiras.com.br/produtos/">Todos os produtos →</a>
+        </div>
+        <div class="categorias sobe">
+          <a class="categoria" href="https://www.repacmadeiras.com.br/jardim/"><img loading="lazy" src="https://acdn-us.mitiendanube.com/stores/001/449/801/products/mokker-15-1238c306b235f3273a17193585325418-640-0.webp" alt=""><div class="rotulo"><h3>Jardim e ar livre</h3><span>Cachepots, treliças e jardim vertical</span></div></a>
+          <a class="categoria" href="https://www.repacmadeiras.com.br/ripas-e-sarrafos/fardo-de-pinus/"><img loading="lazy" src="https://acdn-us.mitiendanube.com/stores/001/449/801/products/175000226008acb6f62b18b2f75cf108-b83caafc1051934e8c17187291062465-640-0.webp" alt=""><div class="rotulo"><h3>Ripas de pinus</h3><span>Painel ripado, marcenaria e artesanato</span></div></a>
+          <a class="categoria" href="https://www.repacmadeiras.com.br/ripas-e-sarrafos/fardo-de-eucalipto/"><img loading="lazy" src="https://acdn-us.mitiendanube.com/stores/001/449/801/products/painel-eucalipto-50x50-1004-3a534bf769a0caeaad17726282216762-640-0.webp" alt=""><div class="rotulo"><h3>Eucalipto</h3><span>Pontaletes e peças para área externa</span></div></a>
+          <a class="categoria" href="https://www.repacmadeiras.com.br/presenteavel_personalizado/"><img loading="lazy" src="https://acdn-us.mitiendanube.com/stores/001/449/801/products/_caixa-de-vinho-e-tacas-sku-1071-3169c1a19f656abda217588228304426-640-0.webp" alt=""><div class="rotulo"><h3>Caixas e cestas</h3><span>Presentes e kits personalizados</span></div></a>
+          <a class="categoria" href="https://www.repacmadeiras.com.br/produtos/"><img loading="lazy" src="https://acdn-us.mitiendanube.com/stores/001/449/801/products/1029-af50e8e2fe77e8293617370539339790-640-0.webp" alt=""><div class="rotulo"><h3>Casa e organização</h3><span>Nichos, estantes e caixotes</span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="produtos" style="padding-top:0">
+      <div class="wrap">
+        <div class="secao-topo sobe">
+          <div><span class="eyebrow">Mais vendidos</span><h2>Os favoritos de quem já comprou</h2></div>
+          <a class="link-seta" href="https://www.repacmadeiras.com.br/ofertas-especiais/">Ver ofertas →</a>
+        </div>
+        <div class="filtros" id="filtros">
+          <button class="filtro ativo" data-f="todos">Todos</button>
+          <button class="filtro" data-f="ripas">Ripas e painéis</button>
+          <button class="filtro" data-f="jardim">Jardim</button>
+          <button class="filtro" data-f="casa">Casa e organização</button>
+          <button class="filtro" data-f="presentes">Presentes</button>
+        </div>
+        <div class="produtos" id="lista-produtos"></div>
+      </div>
+    </section>
+
+    <section class="secao" id="calculadora" style="padding-top:0">
+      <div class="wrap">
+        <div class="calc-bloco sobe">
+          <div class="calc-texto">
+            <span class="eyebrow">Calculadora de ripas</span>
+            <h2>Quantas ripas cabem na sua parede?</h2>
+            <p>Informe a medida da parede, escolha a ripa e o espaçamento. A conta usa o mesmo método que ensinamos aos nossos clientes: largura da parede ÷ (largura da ripa + espaçamento).</p>
+            <div class="botoes" style="margin-top:28px"><a class="btn btn-acao" id="calc-whats" target="_blank" rel="noopener" href="#">Pedir orçamento desta parede</a></div>
+          </div>
+          <form class="calc-form" onsubmit="return false">
+            <div class="campo"><label>Largura da parede <output id="o-larg">200 cm</output></label><input type="range" id="larg" min="50" max="600" step="5" value="200"></div>
+            <div class="campo"><label>Altura da parede <output id="o-alt">275 cm</output></label><input type="range" id="alt" min="50" max="320" step="5" value="275"></div>
+            <div class="campo"><label>Ripa</label>
+              <select id="ripa">
+                <option value="3">Pinus 3 × 0,5 cm (fina)</option>
+                <option value="2">Pinus 2 × 1 cm</option>
+                <option value="2.01">Pinus 2 × 0,5 cm</option>
+                <option value="1.5">Pinus 1,5 × 0,5 cm</option>
+                <option value="4">Pinus 4 × 2 cm (estrutural)</option>
+              </select></div>
+            <div class="campo"><label>Espaçamento entre ripas <output id="o-esp">0,5 cm</output></label><input type="range" id="esp" min="0" max="5" step="0.5" value="0.5"></div>
+            <div class="resultado">
+              <div><strong id="r-ripas">57</strong><span>ripas na largura</span></div>
+              <div><strong id="r-total">171</strong><span>peças de 100 cm no total</span></div>
+            </div>
+            <p class="calc-nota" id="r-nota">Estimativa. Confirme as medidas com a nossa equipe antes de comprar.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="processo" style="padding-top:0">
+      <div class="wrap">
+        <div class="secao-topo sobe">
+          <div><span class="eyebrow">No que acreditamos</span><h2>Uma pequena indústria, obcecada pelo detalhe</h2></div>
+          <p>A Repac nasceu em 2010 para tratar madeira como matéria-prima de valor, não como commodity. Atendemos do marceneiro e do arquiteto no atacado a quem tem um projeto em casa.</p>
+        </div>
+        <div class="valores sobe">
+          <div class="valor"><span class="n">01</span><h3>Madeira reflorestada</h3><p>Toda a matéria-prima vem de áreas de manejo sustentável.</p></div>
+          <div class="valor"><span class="n">02</span><h3>Feito à mão</h3><p>Seleção, corte, aplainagem e lixamento em cada peça.</p></div>
+          <div class="valor"><span class="n">03</span><h3>Gente que importa</h3><p>Equipe própria, em ambiente seguro e estimulante.</p></div>
+          <div class="valor"><span class="n">04</span><h3>Cliente no centro</h3><p>Transparência da primeira mensagem até a entrega.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" style="padding-top:0">
+      <div class="wrap">
+        <div class="secao-topo sobe">
+          <div><span class="eyebrow">Avaliações</span><h2>O que dizem os clientes</h2></div>
+        </div>
+        <div class="avaliacoes sobe">
+          <div class="avaliacao"><div class="estrelas">★★★★★</div><p>“Comprei as bolachas de pinus para artesanato e fiquei surpresa com o acabamento. Madeira bem lixada, sem farpas e pronta para usar.”</p><b>Mariana S.</b><span>Kit de bolachas de pinus</span></div>
+          <div class="avaliacao"><div class="estrelas">★★★★★</div><p>“Já é a segunda vez que compro na Repac. As bandejas são lindas, resistentes e com ótimo acabamento. Dá para ver que é feito com cuidado.”</p><b>Carlos R.</b><span>Bandejas de madeira</span></div>
+          <div class="avaliacao"><div class="estrelas">★★★★★</div><p>“As peças chegaram bem protegidas, acabamento impecável e madeira de ótima qualidade. Já estou planejando novas compras.”</p><b>Fernanda L.</b><span>Cliente recorrente</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="personalizados" style="padding-top:0">
+      <div class="wrap">
+        <div class="personalizados sobe">
+          <div class="foto" style="background-image:url('https://acdn-us.mitiendanube.com/stores/001/449/801/products/1-foto-1-cf0ef2b99bed1c796c17945909260647-640-0.webp')"></div>
+          <div class="txt">
+            <span class="eyebrow" style="color:var(--verde)">Atacado e sob medida</span>
+            <h2>Para empresas, lojistas e arquitetos</h2>
+            <p style="color:var(--tinta-2)">Produzimos em volume e desenvolvemos peças sob medida junto com a sua equipe.</p>
+            <ul>
+              <li>Caixas e cestas com a sua marca para brindes e datas comemorativas</li>
+              <li>Preço de atacado para revenda e marcenarias</li>
+              <li>Projetos especiais com arquitetos e designers</li>
+            </ul>
+            <a class="btn btn-escuro" href="https://wa.me/5511974298461?text=Ol%C3%A1%2C%20quero%20um%20or%C3%A7amento%20para%20empresa" target="_blank" rel="noopener">Pedir orçamento</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="rodape">
+    <div class="wrap">
+      <div class="rodape-grade">
+        <div>
+          <a class="marca" href="#inicio"><img src="https://acdn-us.mitiendanube.com/stores/001/449/801/themes/common/logo-1947758835-1711548033-00b739f40f718f61c5b0a19853e122dd1711548033-480-0.webp" alt="Repac Madeiras"></a>
+          <p style="margin-top:16px;max-width:300px">Peças em pinus e eucalipto reflorestado, feitas na nossa fábrica em Suzano/SP desde 2010.</p>
+          <form class="news" onsubmit="event.preventDefault();this.querySelector('button').textContent='Pronto!'"><input type="email" placeholder="Seu e-mail para ofertas" aria-label="E-mail"><button>Assinar</button></form>
+        </div>
+        <div><h4>Loja</h4><ul>
+          <li><a href="https://www.repacmadeiras.com.br/ofertas-especiais/">Ofertas</a></li>
+          <li><a href="https://www.repacmadeiras.com.br/produtos/">Todos os produtos</a></li>
+          <li><a href="https://www.repacmadeiras.com.br/ripas-e-sarrafos/fardo-de-pinus/">Ripas de pinus</a></li>
+          <li><a href="https://www.repacmadeiras.com.br/ripas-e-sarrafos/fardo-de-eucalipto/">Pontaletes de eucalipto</a></li>
+          <li><a href="https://www.repacmadeiras.com.br/jardim/">Jardim e ar livre</a></li>
+          <li><a href="https://www.repacmadeiras.com.br/presenteavel_personalizado/">Caixas e cestas</a></li>
+        </ul></div>
+        <div><h4>Institucional</h4><ul>
+          <li><a href="https://www.repacmadeiras.com.br/quem-somos/">Quem somos</a></li>
+          <li><a href="https://www.repacmadeiras.com.br/quem-somos/">Sustentabilidade</a></li>
+          <li><a href="https://www.repacmadeiras.com.br/produtos-personalizados/">Produtos personalizados</a></li>
+          <li><a href="#calculadora">Calcular ripas</a></li>
+        </ul></div>
+        <div><h4>Atendimento</h4><ul>
+          <li><a href="https://wa.me/5511974298461" target="_blank" rel="noopener">WhatsApp (11) 97429-8461</a></li>
+          <li><a href="mailto:comercial@repacmadeiras.com.br">comercial@repacmadeiras.com.br</a></li>
+          <li>Estrada dos Fernandes, 1997<br>Suzano · São Paulo</li>
+          <li style="display:flex;gap:14px;margin-top:6px"><a href="https://instagram.com/repacmadeiras" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/madeirasrepac" target="_blank" rel="noopener">Facebook</a><a href="https://br.pinterest.com/repacmadeiras/" target="_blank" rel="noopener">Pinterest</a></li>
+        </ul></div>
+      </div>
+      <div class="rodape-base">
+        <span>REPAC RECICLAGEM DE MADEIRAS E COMERCIO LTDA · CNPJ 12.434.678/0001-61</span>
+        <span>Pix · cartão em até 6x · boleto</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<a class="whats" href="https://wa.me/5511974298461?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Repac" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+// ---------- Produtos (dados reais da loja atual) ----------
+const CDN='https://acdn-us.mitiendanube.com/stores/001/449/801/products/';
+const LOJA='https://www.repacmadeiras.com.br/produtos/';
+const produtos=[
+ {f:'ripas',t:'Ripas de pinus',n:'Kit 40 ripas de pinus 2 × 1 cm',m:'Painel ripado e artesanato',p:49.90,de:58.90,img:'175000226008acb6f62b18b2f75cf108-b83caafc1051934e8c17187291062465',u:'40-ripas-de-madeira-pinus-2x1-cm-kit-para-painel-ripado-e-artesanato-0gzu7/'},
+ {f:'ripas',t:'Ripas de pinus',n:'Kit 50 ripas de pinus 3 × 0,5 × 100 cm',m:'Madeira fina para painel ripado',p:85.99,img:'26101837fb0ffee1b408d4ca2287261a-b30a68552245c89cad17127519188804',u:'50-ripas-de-pinus-3x05x100-cm-madeira-fina-para-painel-ripado-e-artesanato-diy-j1d20/'},
+ {f:'ripas',t:'Painéis',n:'Placa de painel ripado de pinus',m:'50 × 50 cm · módulo para parede',p:16.90,img:'d76dfc9c7fdcf5090f68ed9e4647a848-05c8cf3730cdcb3c7a17398199822591',u:'1-placa-ripada-madeira-pinus-3-05-50/'},
+ {f:'ripas',t:'Ripas de pinus',n:'Kit 10 ripas de pinus 4 × 2 cm',m:'Estrutural para móveis',p:58.90,img:'8634419681f5138a3b902fe480f1fe3c-d48f3c6720df54b2a217225172596634',u:'10-ripas-de-pinus-4x2-cm-madeira-estrutural-para-moveis-diy-e-decoracao-tzkfq/'},
+ {f:'jardim',t:'Jardim',n:'Cachepot ripado de pinus com rodízios',m:'35 × 35 × 37 cm',p:140.90,img:'mokker-15-1238c306b235f3273a17193585325418',u:'cachepot-vaso-de-madeira-de-pinus-vazado-com-rodas-decoracao-de-jardim-35x35x37cm/'},
+ {f:'jardim',t:'Jardim',n:'Kit 4 treliças de pinus',m:'60 × 40 cm · jardim vertical',p:58.90,img:'9766e3b3015319265e064ea092b4a8c7-c9c383da50cff86d5f17550244718653',u:'kit-4-trelicas-de-madeira-pinus-60x40cm-painel-ripado-para-jardim-vertical-suporte-de-plantas-e-horta-24r59/'},
+ {f:'jardim',t:'Jardim · eucalipto tratado',n:'Painel de eucalipto para jardim vertical',m:'100 × 50 cm · área externa',p:89.90,img:'2-fb509dd2c925a642e117837043541716',u:'painel-de-flores-p-parede-eucalipto-100x50/'},
+ {f:'jardim',t:'Jardim',n:'Jardineira móvel de pinus com rodízios',m:'60 × 20 cm',p:137.90,img:'cachepot-com-rodizio-1024-a7a40f5e77141779db17726347954874',u:'cachepot-pinus-rodizio-60x20cm-jardineira-movel-para-plantas-vaso-de-chao-retangular-iv2i3/'},
+ {f:'casa',t:'Organização',n:'Estante multiuso de pinus maciço',m:'3 prateleiras',p:155.90,img:'1029-af50e8e2fe77e8293617370539339790',u:'estante-multiuso-em-madeira-macica-pinus-3-prateleiras-organizadoras-e-decorativas-q1pz7/'},
+ {f:'casa',t:'Organização',n:'Caixote de feira grande em pinus',m:'Decoração e armazenamento',p:79.90,de:93.70,img:'6-81d405dec4464617d217375672236274',u:'caixote-grande/'},
+ {f:'casa',t:'Decoração',n:'Prateleira montessoriana de pinus',m:'64 cm · livros e temperos',p:60.90,img:'repacc-c444d0cc49ba99ebd017755899479618',u:'prateleira-montessoriana-de-parede-em-madeira-pinus/'},
+ {f:'casa',t:'Organização',n:'Kit 3 caixas organizadoras P/M/G',m:'Pinus natural',p:97.40,img:'2c38d2cd218fb63d4af2ff7e80bcbc4c-ad2fb5c689c7448e7f17256276650930',u:'kit-3-caixas-organizadoras-de-madeira-pinus-p-m-g-decoracao-e-armazenamento-h4cbs/'},
+ {f:'presentes',t:'Presentes',n:'Cesta gourmet para vinho, queijos e taças',m:'Pinus · presente',p:64.90,img:'_caixa-de-vinho-e-tacas-sku-1071-3169c1a19f656abda217588228304426',u:'cesta-de-presente-gourmet-de-pinus-com-suporte-para-vinho-queijos-e-tacas/'},
+ {f:'presentes',t:'Presentes',n:'Caixa premium para vinho com tampa deslizante',m:'1 garrafa',p:52.90,img:'1-foto-1-cf0ef2b99bed1c796c17945909260647',u:'caixa-para-2-vinhos1/'},
+ {f:'presentes',t:'Mesa posta',n:'Bandeja de pinus para cerveja e petiscos',m:'Rústica',p:40.90,img:'cesta-ripada-oval-sem-sisal-sku1058-2-1-3c9359dbc1dcfb592e17848245792565',u:'bandeja-pra-servir-petiscos/'},
+ {f:'presentes',t:'Atacado',n:'Kit 10 bolachas de pinus 30 cm',m:'Base para bolo e tábua de frios',p:256.90,img:'708d1c7849b596d0cbf481e53d44be29-8f0aed3bf593d838ba17466243477898',u:'kit-10-bolachas-pinus-30cm-atacado-base-redonda-para-bolo-tabua-de-frios-servir-e-artesanato-o6ehs/'},
+];
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function parcelas(p){if(p<30)return '';const n=Math.min(6,Math.floor(p/25));return n>1?`${n}x de ${brl(p/n)} sem juros`:''}
+function desenhar(filtro){
+  const lista=document.getElementById('lista-produtos');
+  const itens=produtos.filter(x=>filtro==='todos'||x.f===filtro).slice(0,8);
+  lista.innerHTML=itens.map(x=>{
+    const off=x.de?Math.round((1-x.p/x.de)*100):0;
+    return `<a class="produto" href="${LOJA+x.u}">
+      <div class="foto"><img loading="lazy" src="${CDN+x.img}-640-0.webp" alt="${x.n}">${off?`<span class="selo oferta">${off}% OFF</span>`:''}</div>
+      <div class="info"><span class="tipo">${x.t}</span><h3>${x.n}</h3><span class="medida">${x.m}</span>
+      <div class="preco">${x.de?`<span class="de">${brl(x.de)}</span>`:''}<strong>${brl(x.p)}</strong>
+      <span class="pix">${brl(x.p*.95)} no Pix</span><span class="parc">${parcelas(x.p)}</span></div></div></a>`}).join('');
+}
+desenhar('todos');
+document.getElementById('filtros').addEventListener('click',e=>{
+  const b=e.target.closest('.filtro');if(!b)return;
+  document.querySelectorAll('.filtro').forEach(x=>x.classList.toggle('ativo',x===b));
+  desenhar(b.dataset.f);
+});
+
+// ---------- Calculadora de ripas ----------
+const $=id=>document.getElementById(id);
+function calcular(){
+  const L=+$('larg').value,H=+$('alt').value,r=Math.round(+$('ripa').value*10)/10,e=+$('esp').value;
+  $('o-larg').textContent=L+' cm';$('o-alt').textContent=H+' cm';$('o-esp').textContent=String(e).replace('.',',')+' cm';
+  const n=Math.ceil(L/(r+e));
+  const porColuna=Math.ceil(H/100);
+  $('r-ripas').textContent=n;
+  $('r-total').textContent=n*porColuna;
+  const sobra=H%100;
+  $('r-nota').textContent=`Cada coluna usa ${porColuna} ripa${porColuna>1?'s':''} de 100 cm${sobra?` (a última cortada em ${sobra} cm)`:''}. Estimativa: confirme as medidas com a nossa equipe antes de comprar.`;
+  const ripaTxt=$('ripa').selectedOptions[0].textContent;
+  $('calc-whats').href='https://wa.me/5511974298461?text='+encodeURIComponent(`Olá! Fiz a conta no site: parede de ${L} × ${H} cm, ripa ${ripaTxt}, espaçamento de ${String(e).replace('.',',')} cm. Deu ${n} ripas na largura (${n*porColuna} peças de 100 cm). Podem me ajudar com o orçamento?`);
+}
+['larg','alt','ripa','esp'].forEach(id=>$(id).addEventListener('input',calcular));
+calcular();
+
+// ---------- Topo e animações de entrada ----------
+const topo=$('topo');
+addEventListener('scroll',()=>topo.classList.toggle('cheio',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visivel');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.sobe').forEach(el=>io.observe(el));
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const canvas=document.getElementById('palco');
+let renderer;
+try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true}); }
+catch(e){ canvas.remove(); throw e; }
+const reduzir=matchMedia('(prefers-reduced-motion: reduce)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+
+const camera=new THREE.PerspectiveCamera(34,1,0.1,100);
+camera.position.set(0,0.4,9);
+
+// Fundo: degradê verde-floresta (CSS por trás do canvas transparente)
+document.body.style.background='radial-gradient(120% 90% at 70% 40%, #34402F 0%, #1E251B 55%, #161C14 100%) fixed';
+
+// Luzes quentes
+scene.add(new THREE.HemisphereLight(0xfff1dc,0x1e251b,0.7));
+const sol=new THREE.DirectionalLight(0xffe2b8,2.2); sol.position.set(4,6,5); scene.add(sol);
+const contra=new THREE.DirectionalLight(0x9fb08f,1.1); contra.position.set(-5,2,-4); scene.add(contra);
+
+// Textura de madeira gerada (veios)
+function texturaMadeira(base,veio,seed){
+  const c=document.createElement('canvas'); c.width=512; c.height=64;
+  const g=c.getContext('2d'); g.fillStyle=base; g.fillRect(0,0,512,64);
+  let s=seed; const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+  for(let i=0;i<26;i++){
+    const y0=rnd()*64, amp=1+rnd()*4, f=0.004+rnd()*0.012, ph=rnd()*6;
+    g.strokeStyle=veio; g.globalAlpha=0.12+rnd()*0.22; g.lineWidth=0.6+rnd()*1.6;
+    g.beginPath();
+    for(let x=0;x<=512;x+=8){const y=y0+Math.sin(x*f+ph)*amp+Math.sin(x*f*3.1)*amp*0.3; x?g.lineTo(x,y):g.moveTo(x,y)}
+    g.stroke();
+  }
+  for(let k=0;k<2;k++){ // nós
+    const x=60+rnd()*390,y=10+rnd()*44; g.globalAlpha=.35;
+    const rg=g.createRadialGradient(x,y,0,x,y,7); rg.addColorStop(0,veio); rg.addColorStop(1,'transparent');
+    g.fillStyle=rg; g.beginPath(); g.ellipse(x,y,9,4,0,0,7); g.fill();
+  }
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t;
+}
+const materiais=[
+  ['#E3C696','#A97E4C',11],['#DDBB86','#9C7142',23],['#E8CFA3','#B08654',37], // pinus
+  ['#B98256','#7A4E2C',51],['#C6905F','#83552F',67]                           // eucalipto
+].map(([b,v,s])=>new THREE.MeshStandardMaterial({map:texturaMadeira(b,v,s),roughness:.72,metalness:0}));
+
+// Ripas
+const N=40, COMP=1.8;
+const geo=new THREE.BoxGeometry(COMP,0.13,0.045);
+const grupo=new THREE.Group(); scene.add(grupo);
+const ripas=[];
+for(let i=0;i<N;i++){
+  const m=new THREE.Mesh(geo,materiais[i%5<3?i%3:3+(i%2)]);
+  grupo.add(m); ripas.push(m);
+}
+
+// ---- Formas (posição + rotação de cada ripa) ----
+const Q=(x,y,z)=>new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,z));
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+let sd=7; const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+// 0: ripas soltas, flutuando
+const forma0=ripas.map((_,i)=>({p:V((r()-.5)*3.4,(r()-.5)*3.6,(r()-.5)*2.4),q:Q(r()*6.3,r()*6.3,r()*6.3),s:1}));
+// 1: painel ripado (ripas em pé, lado a lado)
+const forma1=ripas.map((_,i)=>{const k=i-(N-1)/2;return{p:V(k*0.16,0,0),q:Q(0,0,Math.PI/2),s:1.25}});
+// 2: cachepot ripado (4 lados de 10 ripas na horizontal)
+const forma2=ripas.map((_,i)=>{
+  const lado=Math.floor(i/10), nivel=i%10, a=lado*Math.PI/2, d=COMP*0.42;
+  const p=V(Math.sin(a)*d,-0.95+nivel*0.21,Math.cos(a)*d);
+  return{p,q:Q(0,a,0),s:0.86};
+});
+// 3: leque de ripas (marca de fábrica)
+const forma3=ripas.map((_,i)=>{const a=(i/N)*Math.PI*2;return{p:V(Math.cos(a)*1.25,Math.sin(a)*1.25,0),q:Q(0,0,a),s:0.9}});
+const formas=[forma0,forma1,forma2,forma3];
+// rotação do conjunto em cada forma
+const giros=[Q(0,0,0),Q(-0.08,-0.5,0),Q(0.32,0,0),Q(0.2,-0.35,0)];
+
+// Poeira de serragem iluminada
+const pg=new THREE.BufferGeometry(); const PN=260; const pos=new Float32Array(PN*3);
+for(let i=0;i<PN;i++){pos[i*3]=(Math.random()-.5)*14;pos[i*3+1]=(Math.random()-.5)*9;pos[i*3+2]=(Math.random()-.5)*6}
+pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const poeira=new THREE.Points(pg,new THREE.PointsMaterial({color:0xE8CFA3,size:0.025,transparent:true,opacity:.55,depthWrite:false}));
+scene.add(poeira);
+
+// ---- Rolagem → forma ----
+const cenas=[...document.querySelectorAll('.cena[data-forma]')];
+const historia=document.querySelector('.historia');
+function estadoRolagem(){
+  const meio=innerHeight/2;
+  const c=cenas.map(s=>{const b=s.getBoundingClientRect();return b.top+b.height/2});
+  if(meio<=c[0]) return 0;
+  for(let i=0;i<c.length-1;i++) if(meio<c[i+1]) return i+(meio-c[i])/(c[i+1]-c[i]);
+  return c.length-1;
+}
+const suave=t=>t*t*(3-2*t);
+let alvo=0, atual=0;
+
+function tamanho(){
+  const w=innerWidth,h=innerHeight;
+  renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+}
+addEventListener('resize',tamanho); tamanho();
+
+const tmpQ=new THREE.Quaternion(), tmpV=new THREE.Vector3(), relogio=new THREE.Clock();
+let mx=0,my=0; addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+
+function quadro(){
+  const t=relogio.getElapsedTime();
+  alvo=estadoRolagem();
+  atual+=(alvo-atual)*(reduzir?1:0.08);
+  const i=Math.min(Math.floor(atual),formas.length-2), f=suave(Math.min(1,Math.max(0,atual-i)));
+  const A=formas[i],B=formas[i+1];
+  const celular=innerWidth<760;
+  for(let k=0;k<N;k++){
+    const m=ripas[k];
+    // atraso em cascata: cada ripa chega um pouco depois da anterior
+    const fk=suave(Math.min(1,Math.max(0,f*1.6-(k/N)*0.6)));
+    tmpV.copy(A[k].p).lerp(B[k].p,fk);
+    if(atual<1.02){ // flutuação das ripas soltas
+      const fl=(1-Math.min(1,atual))*0.12;
+      tmpV.y+=Math.sin(t*0.7+k)*fl; tmpV.x+=Math.cos(t*0.5+k*1.3)*fl;
+    }
+    m.position.copy(tmpV);
+    m.quaternion.copy(A[k].q).slerp(B[k].q,fk);
+    if(atual<1.02){ m.rotateX(Math.sin(t*0.3+k)*0.25*(1-Math.min(1,atual))); }
+    const s=A[k].s+(B[k].s-A[k].s)*fk; m.scale.set(s,1,1);
+  }
+  // conjunto: gira devagar, segue o mouse de leve
+  grupo.quaternion.copy(giros[i]).slerp(giros[i+1],f);
+  const giroLento=atual>1.5&&atual<2.6? t*0.25 : Math.sin(t*0.2)*0.12;
+  grupo.rotateY(giroLento+mx*0.25); grupo.rotateX(my*0.12);
+  // posição: à direita no computador (texto à esquerda); centralizado e acima no celular
+  const xd=celular?0:2.55;
+  grupo.position.set(xd,celular?1.9:0,0);
+  grupo.scale.setScalar(celular?0.55:1);
+  // some quando a parte clara do site cobre a tela
+  const fim=historia.getBoundingClientRect().bottom;
+  canvas.style.opacity=Math.max(0,Math.min(1,fim/innerHeight))*(celular?0.6:1);
+  poeira.rotation.y=t*0.02; poeira.position.y=Math.sin(t*0.2)*0.1;
+  renderer.render(scene,camera);
+  requestAnimationFrame(quadro);
+}
+quadro();
+</script>
+</body>
+</html>
