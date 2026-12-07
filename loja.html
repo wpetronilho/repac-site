@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repac Madeiras · Prévia da loja</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://acdn-us.mitiendanube.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --floresta:#1E251B; --floresta-2:#273024; --verde:#53614C; --musgo:#8E9B80;
+  --creme:#F5F1E9; --areia:#E9E1D3; --madeira:#C9A06A;
+  --laranja:#D2703F; --laranja-2:#B95E31;
+  --tinta:#1F241D; --tinta-2:#5A6155; --gelo:#EEF0EA; --gelo-2:#AEB6A6;
+  --raio:14px;
+  --sombra:0 1px 2px rgba(30,37,27,.06),0 8px 24px rgba(30,37,27,.08);
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:120px}
+body{font-family:var(--sans);color:var(--tinta);background:var(--creme);-webkit-font-smoothing:antialiased;line-height:1.5}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1240px,100% - 40px);margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.1}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--verde)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;transition:transform .2s,background .2s;border:1px solid transparent;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-acao{background:var(--laranja);color:#fff}
+.btn-acao:hover{background:var(--laranja-2)}
+.btn-claro{background:#fff;color:var(--tinta)}
+.btn-linha{border-color:rgba(238,240,234,.4);color:var(--gelo)}
+.btn svg{width:17px;height:17px}
+
+/* ---------- Guia da prévia ---------- */
+.guia{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:4px;background:rgba(30,37,27,.94);backdrop-filter:blur(8px);padding:6px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:13px}
+.guia span{color:var(--gelo-2);padding:0 10px 0 12px}
+.guia a{white-space:nowrap;color:var(--gelo);padding:8px 14px;border-radius:999px;font-weight:500}
+.guia a:hover,.guia a.ativo{background:var(--verde)}
+.selo-previa{display:inline-block;background:var(--madeira);color:var(--floresta);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+.marco{padding:56px 0 22px;text-align:center}
+.marco h2{font-size:clamp(26px,3vw,36px);margin:12px 0 6px}
+.marco p{color:var(--tinta-2);max-width:620px;margin:0 auto}
+
+/* ---------- Topo da loja ---------- */
+.avisos{background:var(--verde);color:var(--gelo);font-size:13px;height:34px;overflow:hidden;position:relative}
+.avisos div{position:absolute;inset:0;display:grid;place-items:center;transition:transform .6s,opacity .6s;padding:0 12px;text-align:center}
+.avisos div.fora{transform:translateY(-100%);opacity:0}
+.avisos div.espera{transform:translateY(100%);opacity:0}
+.topo{position:sticky;top:0;z-index:50;background:var(--floresta);color:var(--gelo)}
+.topo-linha{display:flex;align-items:center;gap:24px;height:72px}
+.marca img{height:32px;filter:brightness(0) invert(1)}
+.busca{flex:1;max-width:520px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:0 16px;height:44px;color:var(--gelo-2);font-size:14px}
+.busca svg{width:18px;height:18px;flex:0 0 18px}
+.busca input{flex:1;background:none;border:0;outline:0;color:var(--gelo);font:inherit}
+.busca input::placeholder{color:var(--gelo-2)}
+.topo-acoes{display:flex;gap:8px;margin-left:auto;align-items:center}
+.icone-btn{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(238,240,234,.18)}
+.icone-btn:hover{border-color:var(--gelo)}
+.icone-btn svg{width:19px;height:19px}
+.icone-btn i{position:absolute;top:-2px;right:-2px;background:var(--laranja);color:#fff;font-style:normal;font-size:11px;font-weight:700;min-width:19px;height:19px;border-radius:10px;display:grid;place-items:center;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.icone-btn i.tem{transform:scale(1)}
+.deps{border-top:1px solid rgba(255,255,255,.07)}
+.deps ul{list-style:none;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;height:46px;align-items:center}
+.deps ul::-webkit-scrollbar{display:none}
+.deps a{display:block;padding:7px 14px;border-radius:999px;font-size:14px;color:var(--gelo-2);white-space:nowrap;font-weight:500}
+.deps a:hover{color:var(--gelo);background:rgba(255,255,255,.06)}
+.deps a.natal{color:var(--madeira)}
+
+/* ---------- Carrossel principal (banners da Repac) ---------- */
+.hero{position:relative;background:var(--floresta);overflow:hidden}
+.hero-trilho{display:flex;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.hero-slide{flex:0 0 100%;position:relative}
+.hero-slide img{width:100%;aspect-ratio:1920/578;object-fit:cover}
+.hero-seta{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;box-shadow:var(--sombra);opacity:0;transition:opacity .3s}
+.hero:hover .hero-seta{opacity:1}
+.hero-seta.ant{left:20px}.hero-seta.prox{right:20px}
+.hero-seta svg{width:20px;height:20px}
+.hero-pontos{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:8px}
+.hero-pontos button{width:28px;height:4px;border-radius:2px;background:rgba(255,255,255,.45);overflow:hidden;position:relative}
+.hero-pontos button b{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.hero-pontos button.ativo b{animation:enche var(--tempo,5.5s) linear forwards}
+.hero.pausado .hero-pontos button.ativo b{animation-play-state:paused}
+@keyframes enche{to{transform:scaleX(1)}}
+
+/* ---------- Faixa de vantagens ---------- */
+.vantagens{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid var(--areia)}
+.vantagem{display:flex;gap:12px;align-items:center;padding:18px 22px;font-size:13px;color:var(--tinta-2)}
+.vantagem+.vantagem{border-left:1px solid var(--areia)}
+.vantagem svg{flex:0 0 24px;width:24px;height:24px;color:var(--verde)}
+.vantagem b{display:block;color:var(--tinta);font-size:14px}
+
+/* ---------- Círculos de categoria ---------- */
+.circulos{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 2px 8px;scrollbar-width:none;justify-content:space-between}
+.circulos::-webkit-scrollbar{display:none}
+.circulo{flex:0 0 112px;text-align:center;scroll-snap-align:start;font-size:14px;font-weight:600}
+.circulo div{width:112px;height:112px;border-radius:50%;overflow:hidden;margin-bottom:10px;border:3px solid #fff;box-shadow:var(--sombra);transition:transform .3s,border-color .3s}
+.circulo img{width:100%;height:100%;object-fit:cover;transform:scale(1.22);transform-origin:center 80%}
+.circulo:hover div{transform:translateY(-4px);border-color:var(--madeira)}
+.circulo small{display:block;font-weight:400;color:var(--tinta-2);font-size:12px}
+
+/* ---------- Dobras: banner-slide + carrossel ---------- */
+.dobra{padding:44px 0}
+.dobra-grade{display:grid;grid-template-columns:420px 1fr;gap:24px;align-items:stretch}
+.dobra.inverte .dobra-grade{grid-template-columns:1fr 420px}
+.dobra.inverte .vitrine-slide{order:2}
+.vitrine-slide{position:relative;border-radius:var(--raio);overflow:hidden;min-height:470px;color:#fff;isolation:isolate;background:var(--floresta)}
+.vitrine-slide .fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.2s,transform 7s linear}
+.fotos img.corta{top:-17%!important;height:117%!important}
+.vitrine-slide .fotos img.ativa{opacity:1;transform:scale(1)}
+.vitrine-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,18,.05) 30%,rgba(20,26,18,.86));z-index:1}
+.vitrine-texto{position:absolute;left:28px;right:28px;bottom:26px;z-index:2}
+.vitrine-texto .eyebrow{color:var(--madeira)}
+.vitrine-texto h2{font-size:34px;margin:8px 0 8px}
+.vitrine-texto p{color:rgba(255,255,255,.82);font-size:15px;margin-bottom:18px;max-width:340px}
+.vitrine-pontos{position:absolute;top:20px;left:28px;z-index:2;display:flex;gap:6px}
+.vitrine-pontos i{width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.4);transition:background .3s,width .3s}
+.vitrine-pontos i.ativo{background:#fff;width:30px}
+.selo-cat{position:absolute;top:14px;right:16px;z-index:2;background:rgba(255,255,255,.92);color:var(--tinta);font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px}
+
+.prateleira{display:flex;flex-direction:column;min-width:0}
+.prateleira-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.prateleira-topo h3{font-size:26px}
+.prateleira-topo .eyebrow{display:block;margin-bottom:6px}
+.setas{display:flex;gap:8px}
+.setas button{width:40px;height:40px;border-radius:50%;border:1px solid var(--areia);background:#fff;display:grid;place-items:center;transition:background .2s,opacity .2s}
+.setas button:hover{background:var(--areia)}
+.setas button:disabled{opacity:.35;cursor:default}
+.setas svg{width:18px;height:18px}
+.trilho{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3.15);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;flex:1;scroll-behavior:smooth}
+.trilho::-webkit-scrollbar{display:none}
+.dobra.larga .trilho{grid-auto-columns:calc((100% - 64px)/4.4)}
+
+/* Cartão de produto */
+.card{scroll-snap-align:start;background:#fff;border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(30,37,27,.05);transition:box-shadow .3s,transform .3s}
+.card:hover{box-shadow:var(--sombra);transform:translateY(-3px)}
+.card-foto{position:relative;aspect-ratio:1;background:var(--areia);overflow:hidden}
+.card-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform .6s}
+.card-foto img+img{opacity:0}
+.card:hover .card-foto img+img{opacity:1}
+.card:hover .card-foto img{transform:scale(1.03)}
+.desconto{position:absolute;top:10px;left:10px;z-index:2;background:var(--laranja);color:#fff;font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px}
+.tag-madeira{position:absolute;top:10px;right:10px;z-index:2;background:rgba(255,255,255,.92);font-size:11px;font-weight:600;padding:4px 8px;border-radius:6px;color:var(--verde)}
+.card-corpo{padding:14px 14px 16px;display:flex;flex-direction:column;flex:1}
+.card-nome{font-size:14px;font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
+.card-preco{margin-top:10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card-preco b{font-size:19px;font-weight:700}
+.card-preco s{font-size:13px;color:var(--tinta-2)}
+.card-parc{font-size:12px;color:var(--tinta-2);margin-top:2px}
+.card-comprar{margin-top:auto;padding-top:12px}
+.card-comprar button{width:100%;background:var(--floresta);color:#fff;border-radius:10px;padding:11px;font-weight:600;font-size:14px;transition:background .2s}
+.card-comprar button:hover{background:var(--laranja)}
+.card-comprar button.ok{background:var(--verde)}
+
+/* ---------- Faixa de ofertas ---------- */
+.ofertas{background:var(--floresta);color:var(--gelo);padding:48px 0;margin:28px 0}
+.ofertas .prateleira-topo h3{color:var(--gelo)}
+.ofertas .eyebrow{color:var(--madeira)}
+.ofertas .setas button{background:transparent;border-color:rgba(255,255,255,.2);color:var(--gelo)}
+.ofertas .setas button:hover{background:rgba(255,255,255,.08)}
+.relogio{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--gelo-2)}
+.relogio b{background:rgba(255,255,255,.08);color:var(--gelo);font-variant-numeric:tabular-nums;font-size:16px;padding:6px 8px;border-radius:6px;min-width:38px;text-align:center}
+.ofertas .card{color:var(--tinta)}
+.ofertas .trilho,.col-prateleira .trilho{grid-auto-columns:calc((100% - 64px)/4.6)}
+
+/* ---------- Moldura de página (prévias de outras telas) ---------- */
+.janela{border-radius:16px;overflow:hidden;background:var(--creme);box-shadow:0 20px 60px rgba(30,37,27,.18);border:1px solid var(--areia)}
+.janela-barra{display:flex;align-items:center;gap:10px;background:#E4DDCF;padding:10px 14px}
+.janela-barra i{width:11px;height:11px;border-radius:50%;background:#cfc6b4}
+.janela-barra span{flex:1;max-width:460px;margin:0 auto;background:#fff;border-radius:6px;font-size:12px;color:var(--tinta-2);padding:5px 12px;text-align:center}
+.janela-corpo{padding:0 0 40px}
+
+/* ---------- Página de categoria ---------- */
+.migalha{font-size:13px;color:var(--tinta-2);padding:16px 28px}
+.migalha a:hover{color:var(--tinta)}
+.cat-banner{position:relative;margin:0 28px;border-radius:var(--raio);overflow:hidden;height:380px;color:#fff;isolation:isolate;background:var(--floresta)}
+.cat-banner .fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s,transform 7s linear;transform:scale(1.06)}
+.cat-banner .fotos img.ativa{opacity:1;transform:scale(1)}
+.cat-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,26,18,.88) 0%,rgba(20,26,18,.55) 45%,rgba(20,26,18,0) 75%);z-index:1}
+.cat-banner-texto{position:absolute;left:44px;top:50%;transform:translateY(-50%);z-index:2;max-width:460px}
+.cat-banner-texto .eyebrow{color:var(--madeira)}
+.cat-banner-texto h1{font-size:clamp(30px,3.2vw,44px);margin:10px 0 12px}
+.cat-banner-texto p{color:rgba(255,255,255,.82);font-size:16px}
+.cat-numeros{display:flex;gap:28px;margin-top:22px}
+.cat-numeros b{display:block;font-family:var(--serif);font-size:26px;font-weight:500}
+.cat-numeros span{font-size:12px;color:rgba(255,255,255,.7)}
+.cat-banner .vitrine-pontos{top:auto;bottom:20px;left:44px}
+.subcats{display:flex;gap:10px;flex-wrap:wrap;padding:24px 28px 8px}
+.subcat{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;background:#fff;border:1px solid var(--areia);font-size:14px;font-weight:500;transition:border-color .2s,background .2s}
+.subcat img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.subcat:hover{border-color:var(--musgo)}
+.subcat.ativo{background:var(--floresta);color:#fff;border-color:var(--floresta)}
+.subcat.todos{padding-left:16px}
+.barra-filtro{display:flex;align-items:center;gap:12px;padding:14px 28px;font-size:14px;color:var(--tinta-2);flex-wrap:wrap}
+.barra-filtro .contagem{margin-right:auto}
+.pilula{border:1px solid var(--areia);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;color:var(--tinta)}
+.pilula.ativo{border-color:var(--verde);background:#E8ECE3}
+.barra-filtro select{font:inherit;font-size:13px;border:1px solid var(--areia);background:#fff;border-radius:999px;padding:7px 12px;color:var(--tinta)}
+.grade-cat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:6px 28px 0}
+.grade-cat .card{animation:aparece .45s both}
+@keyframes aparece{from{opacity:0;transform:translateY(10px)}}
+
+/* ---------- Coleção ---------- */
+.col-hero{position:relative;background:var(--floresta);color:var(--gelo);display:grid;grid-template-columns:1fr 1.15fr;min-height:520px;overflow:hidden}
+.col-texto{padding:56px 48px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.col-texto .eyebrow{color:var(--madeira)}
+.col-texto h1{font-size:clamp(40px,5vw,66px);margin:14px 0 16px}
+.col-texto h1 em{font-style:italic;color:var(--madeira)}
+.col-texto p{color:var(--gelo-2);font-size:16px;max-width:420px}
+.col-texto .botoes{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.col-mosaico{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:8px;padding:8px}
+.col-mosaico figure{position:relative;overflow:hidden;border-radius:10px;background:var(--floresta-2)}
+.col-mosaico figure:first-child{grid-row:span 2}
+.col-mosaico img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.col-mosaico figure:hover img{transform:scale(1.05)}
+.col-mosaico figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);color:var(--tinta);font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px}
+.flocos{position:absolute;inset:0;pointer-events:none;z-index:1}
+.passos-col{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:36px 28px 8px}
+.passo{background:#fff;border-radius:var(--raio);padding:22px;display:flex;gap:16px;align-items:flex-start}
+.passo .n{flex:0 0 38px;height:38px;border-radius:50%;background:var(--areia);color:var(--verde);display:grid;place-items:center;font-family:var(--serif);font-size:18px}
+.passo b{display:block;margin-bottom:4px}
+.passo span{font-size:14px;color:var(--tinta-2)}
+.col-prateleira{padding:32px 28px 0}
+.col-empresas{margin:36px 28px 0;border-radius:var(--raio);background:var(--areia);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:28px 32px}
+.col-empresas h3{font-size:26px;margin-bottom:6px}
+.col-empresas p{color:var(--tinta-2)}
+
+/* ---------- Rodapé ---------- */
+.rodape{background:var(--floresta);color:var(--gelo-2);font-size:14px;padding:44px 0 90px;margin-top:64px}
+.rodape .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.rodape img{height:30px;filter:brightness(0) invert(1)}
+.rodape a{color:var(--gelo)}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;right:20px;top:130px;z-index:90;background:#fff;border-radius:12px;box-shadow:0 12px 40px rgba(30,37,27,.2);padding:12px;display:flex;gap:12px;align-items:center;width:300px;transform:translateX(120%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .3s,visibility .45s}
+.toast.ver{transform:none;opacity:1;visibility:visible}
+.toast img{width:52px;height:52px;border-radius:8px;object-fit:cover}
+.toast b{display:block;font-size:13px}
+.toast span{font-size:13px;color:var(--tinta-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:1000px){
+  .dobra-grade,.dobra.inverte .dobra-grade{grid-template-columns:1fr}
+  .dobra.inverte .vitrine-slide{order:0}
+  .vitrine-slide{min-height:340px}
+  .trilho{grid-auto-columns:calc((100% - 32px)/2.6)}
+  .dobra.larga .trilho,.ofertas .trilho,.col-prateleira .trilho{grid-auto-columns:calc((100% - 32px)/2.6)}
+  .grade-cat{grid-template-columns:repeat(3,1fr)}
+  .col-hero{grid-template-columns:1fr}
+  .col-mosaico{height:380px}
+  .vantagens{grid-template-columns:repeat(2,1fr)}
+  .vantagem:nth-child(3){border-left:0}
+  .vantagem:nth-child(n+3){border-top:1px solid var(--areia)}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 28px)}
+  .topo-linha{height:62px;gap:12px}
+  .marca img{height:26px}
+  .busca{display:none}
+  .so-pc{display:none}
+  .hero-slide img{aspect-ratio:820/1000}
+  .hero-seta{display:none}
+  .circulos{justify-content:flex-start;gap:16px;padding-top:26px}
+  .circulo{flex-basis:84px;font-size:13px}
+  .circulo div{width:84px;height:84px}
+  .vantagem{padding:14px;font-size:12px}
+  .vantagem svg{display:none}
+  .trilho,.dobra.larga .trilho,.ofertas .trilho,.col-prateleira .trilho{grid-auto-columns:68%}
+  .prateleira-topo h3{font-size:22px}
+  .vitrine-texto h2{font-size:28px}
+  .janela{border-radius:12px;margin:0 -4px}
+  .janela-barra span{font-size:11px}
+  .migalha{padding:12px 16px}
+  .cat-banner{margin:0 16px;height:400px}
+  .cat-banner::after{background:linear-gradient(180deg,rgba(20,26,18,.1),rgba(20,26,18,.88) 70%)}
+  .cat-banner-texto{left:22px;right:22px;top:auto;bottom:44px;transform:none}
+  .cat-banner .vitrine-pontos{left:22px;bottom:22px}
+  .subcats{padding:18px 16px 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .subcat{flex:0 0 auto}
+  .barra-filtro{padding:12px 16px}
+  .grade-cat{grid-template-columns:repeat(2,1fr);gap:10px;padding:6px 16px 0}
+  .card-corpo{padding:10px 10px 12px}
+  .card-preco b{font-size:16px}
+  .col-texto{padding:40px 22px}
+  .col-mosaico{height:320px}
+  .passos-col{grid-template-columns:1fr;padding:24px 16px 4px}
+  .col-prateleira{padding:24px 16px 0}
+  .col-empresas{grid-template-columns:1fr;margin:24px 16px 0;padding:22px}
+  .guia span{display:none}
+  .guia a{padding:8px 11px}
+  .toast{left:14px;right:14px;width:auto;top:auto;bottom:80px;transform:translateY(160%)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Guia flutuante para navegar entre as três prévias -->
+<nav class="guia" aria-label="Prévias">
+  <span>Prévia:</span>
+  <a href="#inicio" data-alvo="inicio" class="ativo">Home</a>
+  <a href="#categoria" data-alvo="categoria">Categoria</a>
+  <a href="#colecao" data-alvo="colecao">Coleção</a>
+  <a href="index.html">Site 3D</a>
+</nav>
+
+<div class="avisos" id="avisos">
+  <div><span>Primeira compra: <b>10% OFF</b> com o cupom <b>REPAC10</b></span></div>
+  <div class="espera"><span>Até <b>6x sem juros</b> acima de R$150</span></div>
+  <div class="espera"><span>Compre até 13h e <b>receba no mesmo dia</b> (regiões participantes)</span></div>
+</div>
+
+<header class="topo">
+  <div class="wrap topo-linha">
+    <a class="marca" href="#inicio"><img src="https://acdn-us.mitiendanube.com/stores/001/449/801/themes/common/logo-1947758835-1711548033-00b739f40f718f61c5b0a19853e122dd1711548033-480-0.webp" alt="Repac Madeiras"></a>
+    <label class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input placeholder="Buscar ripas, cachepots, caixas de vinho…"></label>
+    <div class="topo-acoes">
+      <a class="icone-btn so-pc" href="https://wa.me/5511974298461" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg></a>
+      <a class="icone-btn" href="#" aria-label="Minha conta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="icone-btn" href="#" aria-label="Carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg><i id="contador">0</i></a>
+    </div>
+  </div>
+  <nav class="deps"><ul class="wrap">
+    <li><a class="natal" href="#colecao">★ Natal 2026</a></li>
+    <li><a href="#d-ripas">Ripas e painel ripado</a></li>
+    <li><a href="#categoria">Jardim</a></li>
+    <li><a href="#d-presentes">Presentes e vinhos</a></li>
+    <li><a href="#d-casa">Casa e organização</a></li>
+    <li><a href="#d-compensados">Compensados</a></li>
+    <li><a href="#ofertas">Ofertas</a></li>
+    <li><a href="https://wa.me/5511974298461?text=Ol%C3%A1%2C%20quero%20um%20or%C3%A7amento%20no%20atacado" target="_blank" rel="noopener">Atacado</a></li>
+  </ul></nav>
+</header>
+
+<main id="inicio">
+
+  <!-- 1. Carrossel com os banners que a Repac já usa -->
+  <section class="hero" id="hero" aria-label="Destaques">
+    <div class="hero-trilho" id="hero-trilho"></div>
+    <button class="hero-seta ant" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="hero-seta prox" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+    <div class="hero-pontos" id="hero-pontos"></div>
+  </section>
+
+  <div class="vantagens">
+    <div class="vantagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg><div><b>Envio no mesmo dia</b>compras até 13h</div></div>
+    <div class="vantagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><div><b>6x sem juros</b>acima de R$150</div></div>
+    <div class="vantagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c4 3 6 6 6 9a6 6 0 0 1-12 0c0-3 2-6 6-9z"/><path d="M12 21v-8"/></svg><div><b>Madeira reflorestada</b>pinus e eucalipto</div></div>
+    <div class="vantagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V9l6-4v4l6-4v4l6-4v16z"/></svg><div><b>Direto da fábrica</b>Suzano/SP</div></div>
+  </div>
+
+  <!-- 2. Categorias em círculo -->
+  <div class="wrap"><div class="circulos" id="circulos"></div></div>
+
+  <!-- 3. Dobras: cada uma tem um slide da categoria + carrossel de produtos -->
+  <div id="dobras"></div>
+
+  <!-- 4. Ofertas com contagem -->
+  <section class="ofertas" id="ofertas">
+    <div class="wrap">
+      <div class="prateleira">
+        <div class="prateleira-topo">
+          <div><span class="eyebrow">Ofertas da semana</span><h3>Preço de fábrica, por pouco tempo</h3></div>
+          <div class="relogio" id="relogio"><span class="so-pc">Termina hoje em</span><b>00</b>:<b>00</b>:<b>00</b></div>
+        </div>
+        <div class="trilho" id="trilho-ofertas"></div>
+      </div>
+    </div>
+  </section>
+  <div id="dobras-2"></div>
+</main>
+
+<!-- ============ PRÉVIA 2: PÁGINA DE CATEGORIA ============ -->
+<section id="categoria" class="wrap">
+  <div class="marco">
+    <span class="selo-previa">Prévia 2</span>
+    <h2>Banner de categoria</h2>
+    <p>Como fica a página quando o cliente clica em <b>Jardim</b>: banner com fotos de ambiente passando, subcategorias com foto e filtros que funcionam. Clique nos botões para testar.</p>
+  </div>
+  <div class="janela">
+    <div class="janela-barra"><i></i><i></i><i></i><span>repacmadeiras.com.br/jardim</span></div>
+    <div class="janela-corpo">
+      <div class="migalha"><a href="#inicio">Início</a> › <b>Jardim</b></div>
+      <div class="cat-banner" id="cat-banner">
+        <div class="fotos"></div>
+        <div class="cat-banner-texto">
+          <span class="eyebrow">Linha Jardim</span>
+          <h1>Verde que dura, madeira que aguenta</h1>
+          <p>Cachepots, painéis e treliças em pinus e eucalipto tratado — para varanda, sala ou área externa.</p>
+          <div class="cat-numeros"><div><b>28</b><span>produtos</span></div><div><b>2</b><span>madeiras</span></div><div><b>24h</b><span>para despachar</span></div></div>
+        </div>
+        <div class="vitrine-pontos"></div>
+      </div>
+      <div class="subcats" id="subcats"></div>
+      <div class="barra-filtro">
+        <span class="contagem" id="contagem"></span>
+        <button class="pilula" data-madeira="Pinus">Pinus</button>
+        <button class="pilula" data-madeira="Eucalipto">Eucalipto</button>
+        <select id="ordem" aria-label="Ordenar"><option value="rel">Mais vendidos</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select>
+      </div>
+      <div class="grade-cat" id="grade-cat"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRÉVIA 3: COLEÇÃO ============ -->
+<section id="colecao" class="wrap">
+  <div class="marco">
+    <span class="selo-previa">Prévia 3</span>
+    <h2>Página de coleção</h2>
+    <p>Uma vitrine com cara de campanha: junta produtos de categorias diferentes em torno de um tema. Exemplo com o Natal, que é a época agora.</p>
+  </div>
+  <div class="janela">
+    <div class="janela-barra"><i></i><i></i><i></i><span>repacmadeiras.com.br/colecao/natal-2026</span></div>
+    <div class="janela-corpo" style="padding-top:0">
+      <div class="col-hero">
+        <canvas class="flocos" id="flocos"></canvas>
+        <div class="col-texto">
+          <span class="eyebrow">Coleção Natal 2026</span>
+          <h1>Presentes de madeira <em>que ficam</em></h1>
+          <p>Caixas de vinho, cestas e petisqueiras em pinus, feitas na nossa fábrica. Depois da festa, viram parte da casa.</p>
+          <div class="botoes">
+            <a class="btn btn-acao" href="#col-produtos">Ver a coleção</a>
+            <a class="btn btn-linha" href="https://wa.me/5511974298461?text=Ol%C3%A1%2C%20quero%20or%C3%A7amento%20de%20presentes%20de%20Natal%20para%20empresa" target="_blank" rel="noopener">Pedido para empresa</a>
+          </div>
+        </div>
+        <div class="col-mosaico" id="col-mosaico"></div>
+      </div>
+      <div class="passos-col">
+        <div class="passo"><span class="n">1</span><div><b>Escolha a base</b><span>Caixa para 1, 2 ou 3 vinhos, cesta ou bandeja.</span></div></div>
+        <div class="passo"><span class="n">2</span><div><b>Complete o kit</b><span>Petisqueira de árvore, tábua de coração, taças.</span></div></div>
+        <div class="passo"><span class="n">3</span><div><b>Para empresas</b><span>Atacado com a logo da sua marca. Peça orçamento.</span></div></div>
+      </div>
+      <div class="col-prateleira prateleira" id="col-produtos">
+        <div class="prateleira-topo">
+          <div><span class="eyebrow">10 peças na coleção</span><h3>Escolha o presente</h3></div>
+          <div class="setas"><button data-dir="-1" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button><button data-dir="1" aria-label="Avançar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button></div>
+        </div>
+        <div class="trilho" id="trilho-colecao"></div>
+      </div>
+      <div class="col-empresas">
+        <div><h3>Presente de fim de ano para a equipe ou clientes?</h3><p>Fazemos no atacado, com prazo combinado e gravação da sua marca.</p></div>
+        <a class="btn btn-acao" href="https://wa.me/5511974298461?text=Ol%C3%A1%2C%20quero%20or%C3%A7amento%20de%20presentes%20corporativos" target="_blank" rel="noopener">Pedir orçamento</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="wrap">
+    <img src="https://acdn-us.mitiendanube.com/stores/001/449/801/themes/common/logo-1947758835-1711548033-00b739f40f718f61c5b0a19853e122dd1711548033-480-0.webp" alt="Repac Madeiras">
+    <span>Prévia de estudo · fotos e preços da loja atual · <a href="index.html">ver o site 3D</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"><img alt=""><div><b>Adicionado ao carrinho</b><span></span></div></div>
+
+<script>
+// ===== Dados: fotos, preços e links vêm da loja atual da Repac (Nuvemshop) =====
+const CDN='https://acdn-us.mitiendanube.com/stores/001/449/801/';
+const foto=(k,t=640)=>`${CDN}products/${k}-${t}-${t>640?t:0}.webp`;
+const LOJA='https://www.repacmadeiras.com.br/produtos/';
+
+// Banners que a Repac já tem no site: versão de computador + versão de celular
+const BANNERS=[
+  ['2-slide-1793969484422-2701316455-d4bfd052c30d8d31a11bbc32630cfffa1793969454','2-slide-1793969627176-1436800681-5b75220578dcf944951dd0a7995cb4d61793969596','#colecao','Natal: presentes criativos'],
+  ['2-slide-1792064546241-5544390140-960061e7e3cfe1b45670f5a70f334df91792064525','2-slide-1792064577332-7856894717-153efc216a38fbe912dea0a01702a5461792064557','#d-presentes','Caixas de pinus para bebidas'],
+  ['2-slide-1781111558382-3666138460-b4e471b00981a1067ab2014efd9b06f71781111339','2-slide-1781112224126-526928195-9991509396c38388a5f0aeb6eb69b2921781112005','#d-ripas','Ripas'],
+  ['2-slide-1773150611532-1696568329-3769135bbe069cc61f00c2f9e0c90b021773150607','2-slide-1773150647053-4036878476-7441a83f705937d1fe40b5f4317979ab1773150643','#categoria','Linha Jardim'],
+  ['2-slide-1788202779925-3334890889-4204a60659b61fc58d077c45d2898ac11788202779','2-slide-1788202827299-6302144538-9fe78d91bc376229e9e39841171698831788202826','#colecao','Natal: presentes personalizados'],
+  ['2-slide-1781111625460-7530351748-ba814cfaaec7a18da89dccda710d44971781111406','2-slide-1781112292452-3576678038-a2d6dd5f0b7cacb2e8922b87a34096931781112073','#d-presentes','Bandejas com até 20% off'],
+  ['2-slide-1777577062424-5412793298-6e04cff695de931150f5a0271f99790f1777576987','2-slide-1777577152573-130109463-0189b95a5059f14630d08c4d0072856c1777577077','#d-compensados','Compensados com até 40% off'],
+  ['2-slide-1781111666909-532496321-cd2c096f302daf01137927618b5c022f1781111448','2-slide-1781112375711-7953067892-b4a921a7e63cc3d2d00a4e01563d34d11781112156','#d-casa','Utilidades'],
+];
+
+// n=nome, p=preço, de=preço antigo, s=link, a=foto principal, b=foto de ambiente, m=madeira, g=subcategoria
+const P={
+ripas:[
+ {n:'40 Ripas de Pinus 2x1 cm',p:'49,90',de:'58,90',s:'40-ripas-de-madeira-pinus-2x1-cm-kit-para-painel-ripado-e-artesanato-0gzu7',a:'175000226008acb6f62b18b2f75cf108-b83caafc1051934e8c17187291062465',b:'mv002-7_2x1x100-84a663ccf01e63f16e17817219606052'},
+ {n:'40 Ripas de Pinus 3x0,5 cm',p:'34,90',de:'55,90',s:'40-ripas-de-madeira-pinus-3x05-cm-kit-para-painel-ripado-e-artesanato-1p8yp',a:'4a704c1fc48f883330540192bdff69b0-5995dfe746035b498d17188916411345',b:'mv004-3_3x05x50-6378d5da25212c842f17817221533698'},
+ {n:'40 Ripas de Pinus 4x1 cm',p:'60,90',de:'68,90',s:'40-ripas-de-madeira-pinus-4x1-cm-kit-para-artesanato-decoracao-e-painel-ripado-yc2f1',a:'2eb53e58274fbc575c793e21905cd9f3-baaf0a40f4bc9ce21a17188941831495',b:'mv005-1_4x1x30-1db0d7c37b1e61c13117817231501947'},
+ {n:'50 Ripas de Pinus 1x1x100 cm',p:'49,90',de:'99,90',s:'50-ripas-de-madeira-pinus-1x1x100cm-rd5gi',a:'1ba8523135a6cb0c4d7788301bc3537c-d992d514701e6e86ca17897391576244',b:'13495faefb9d0cb8db7573c43cf53e70-51d323a420f8f589d117897391585870'},
+ {n:'6 Placas de Painel Ripado 50x50 cm',p:'76,90',de:'',s:'6-placas-ripadas-madeira-pinus-3-05-50',a:'7405a062ab297eabf41e200eb75d340e-b5421bc3b3b56d056717398193551304',b:'208735695a858d5913850034af7de031-03c9722ea12c9281d217398193607680'},
+ {n:'20 Ripas Quadradas 2x2x70 cm',p:'60,22',de:'',s:'20-ripas-quadradas-de-pinus-2x2x70-cm-kit-para-painel-ripado-3d-e-artesanato-dqon2',a:'0fd78d6536aa31121054028a6e769860-6e495b34fa8461ca3917110334058303',b:'2x2x70-d9a506338b6d37a15617830845088148'},
+ {n:'50 Ripas de Pinus 2x0,5x100 cm',p:'79,90',de:'83,10',s:'50-ripas-de-pinus-2x05x100-cm-madeira-fina-para-painel-ripado-e-artesanato-diy-0iwht',a:'bd8d515cdadd58befd7bc593346d379a-c033c327d575f6e17917109632130518',b:'mv003-7_2x05x100-ab22f591621c775cfa17835282604632'},
+ {n:'Fardo de Ripas 4,5x2x120 cm',p:'78,90',de:'',s:'fardo-de-ripas-pinus-45x2x120-cm-madeira-estrutural-para-moveis-e-painel-ripado-n30fh',a:'ff4f4c3c352af6521d176f823807bade-ec57b49fbd8b20a9b117146578552720',b:'24-ripas-de-45x2x120-cm-pf140-1-b4308aa6177f25ae5b17830839260044'}],
+jardim:[
+ {n:'Cachepot Ripado com Rodízio 35x35x37',p:'140,90',de:'',m:'Pinus',g:'Cachepots',s:'cachepot-vaso-de-madeira-de-pinus-vazado-com-rodas-decoracao-de-jardim-35x35x37cm',a:'mokker-15-1238c306b235f3273a17193585325418',b:'3edfcff6bb914ac7295c2496e0c80b86-81c13025f803c29f1117169065614979'},
+ {n:'Cachepot Ripado de Eucalipto 35 cm',p:'129,90',de:'',m:'Eucalipto',g:'Cachepots',s:'cachepot-vaso-ripado-com-rodas-para-plantas-em-madeira-de-eucalipto',a:'mokker-11-42253f9329ac40312e17195073905012',b:'7e59b14284bd253cf240f6dad97d2fcb-95470a24741b378fba17169055969427'},
+ {n:'Painel Treliça com 3 Cachepots 50x50',p:'69,90',de:'',m:'Pinus',g:'Painéis e treliças',s:'painel-trelica-jardim-vertical-de-madeira-com-3-cachepots-50x50cm-pewwq',a:'design-sem-nome-7982e85209df1fa2d217564069523714',b:'painel-de-eucalipto-com-cachepots-flores-50x50-1000-f967fd0ef661b04f5d17837027926228'},
+ {n:'Kit 4 Treliças de Eucalipto 60x40',p:'159,90',de:'',m:'Eucalipto',g:'Painéis e treliças',s:'kit-4-trelicas-de-eucalipto-60x40cm-painel-ripado-para-jardim-vertical-varanda-e-suporte-de-plantas-8n3y0',a:'1097-kit-de-trelicas-de-eucalipto-60x40-1-ac9f89e88cb91d0a1917860361745376',b:'1097-kit-de-trelicas-de-eucalipto-60x40-f2ad5dc805b012b16d17837039429955'},
+ {n:'Painel de Eucalipto Tratado 100x50',p:'89,90',de:'',m:'Eucalipto',g:'Painéis e treliças',s:'painel-de-flores-p-parede-eucalipto-100x50',a:'2-fb509dd2c925a642e117837043541716',b:'3-06e8f6702ae8d6228817837043537430'},
+ {n:'Jardineira Ripada 60x15 cm',p:'57,90',de:'',m:'Pinus',g:'Jardineiras',s:'mini-cachepot-ripado-vaso-pra-suculentas-e-plantas-60x13x115',a:'mini-cachepot-ripado-115x15x60-1013-3ac94e98cd95e0a9a817726360594848',b:'52c8bcf18ab7cce1d87eb23c7efa007d-f5ec1fc9e40f3bea4317169013392162'},
+ {n:'Suporte de Vaso com Rodízios 30x30',p:'62,90',de:'',m:'Pinus',g:'Suportes e decks',s:'suporte-de-vaso-com-rodizios-em-madeira-natural-30x30cm-deck-rodizio-para-plantas-area-externa-hymye',a:'deck-com-rodizio-30-cm-1048-19652c00f711a501b717726248790290',b:'deck-com-rodizio-30-cm-1048-6f05e1a15fe1d9bffa17837032920033'},
+ {n:'Cachepot Suspenso 30x30 para Orquídeas',p:'63,90',de:'',m:'Pinus',g:'Cachepots',s:'cachepot-quadrado-pinus-30x30cm-suspenso-vaso-de-madeira-para-orquideas-k5l1j',a:'mokker-0948872f0c059cd41217188065553019',b:'9783866ff6668c6832a98789a0cd596c-793ec34172ddcc0d9a17153472010474'},
+ {n:'Painel Jardim Vertical Pinus 100x50',p:'89,30',de:'',m:'Pinus',g:'Painéis e treliças',s:'painel-de-flores-p-parede-pinus-100x50',a:'6-8d545e255f94f4391517703009623078',b:'pinus-painel-de-flores-100x50-1001-5b122723f36a735fc917842131695411'}],
+presentes:[
+ {n:'Caixa de Vinho Premium · 1 Garrafa',p:'52,90',de:'',s:'caixa-para-2-vinhos1',a:'1-foto-1-cf0ef2b99bed1c796c17945909260647',b:'1-foto-3-2427cb5da482ca511417865521219870'},
+ {n:'Caixa Porta 2 Garrafas',p:'59,90',de:'',s:'caixa-para-2-vinhos',a:'caixa-de-vinho-2-garrafas-sku-1039-1-c906e442831bf9ae6317865451723228',b:'caixa-de-vinho-2-garrafas-sku-1039-1-1-9a48b1370779d452b817865454991073'},
+ {n:'Porta Vinho Triplo Rústico',p:'72,90',de:'',s:'caixa-para-3-vinhos',a:'1-foto-4-437454a98cecaa0f7b17865595674433',b:'caixa-de-vinho-3-garrafas-sku-1038-92163e54c1fb6cd8f517865595830500'},
+ {n:'Cesta Gourmet para Vinho, Queijos e Taças',p:'64,90',de:'',s:'cesta-de-presente-gourmet-de-pinus-com-suporte-para-vinho-queijos-e-tacas',a:'_caixa-de-vinho-e-tacas-sku-1071-3169c1a19f656abda217588228304426',b:'687e7cc256e93760d619ce1005b57a08-7d38db7fdf6904a0b017314211087233'},
+ {n:'Petisqueira Árvore de Natal 33x26',p:'45,90',de:'',s:'petisqueira-de-madeira-pinus-arvore-de-natal-5-x-31-x-42-cm-kb6mp-variant1316933344pfmc',a:'bandeja-arvore-natal-4x26x33cm-sku-pf051-1-e3b243d772e7c3d5a217945949301868',b:'17a8f859e1515c561958fa4a4c1232d6-5715f30cd6f1c0353417605521246389'},
+ {n:'Cesta Ripada Redonda para Kits',p:'29,90',de:'33,20',s:'cesta-ripada-redonda',a:'cesta-ripada-redonda-sem-sisal-sku1045-1-968928a2b2c4560b7417815494285461',b:'cesta-ripada-redonda-sem-sisal-sku1045-1-2-e0265c7f4902fd103417815494284057'},
+ {n:'Bandeja Grande 40x27 cm',p:'49,90',de:'60,90',s:'bandeja-madeira-grande',a:'design-sem-nome-1-2b94a3ae3a79b6880717532712552320',b:'5395d73e83a5950bcedde4273732f423-8142313690bbe4330017181988660712'},
+ {n:'Conjunto 3 Bandejas Ripadas com Alça',p:'90,95',de:'',s:'kit-com-3-bandejas-de-madeira-para-servir-cafe-da-manha-e-lembrancinhas',a:'kit-bandeja-bbddc54e1dcd2debbd17755830100801',b:'d8d80f0a7dd6d0ced494f53454b63ba9-29c88280aba7f0e85717208094312561'},
+ {n:'Caixa com Tampa 30x30x10',p:'50,90',de:'',s:'caixa-de-madeira-com-tampa2',a:'caixa-madeira-30x30x10-9cba4aaeac8e7b2d7b17615763850388',b:'2410074f815cc60d075c00ca262d8df8-d5989a21f44c048d8f17145018370904'},
+ {n:'Engradado Porta Cerveja 6 Garrafas',p:'73,40',de:'',s:'engradado-de-cerveja-variant430032731pfmc',a:'7-9467e82ecbc43a489017375737859919',b:'0251d98da85744ca48ecc5143bff1a30-f0deb93db5e193fc2317194106440135'}],
+casa:[
+ {n:'Organizador de Talheres e Utensílios',p:'55,20',de:'',s:'organizador-de-pratos-e-talheres-em-madeira-pinus-12x30x21cm',a:'porta-talher-em-madeira-pinus-duplo-12x23x11cm-sku-1011-6544753ccd0720677017645930458433',b:'9bed503f30abdf641b80f34806a6016b-2a14a3ceff16377e7817253739221089'},
+ {n:'Caixote Grande Organizador',p:'79,90',de:'93,70',s:'caixote-grande',a:'6-81d405dec4464617d217375672236274',b:'dda4f46a6bfba6203210e1491cc91ca1-dba030cdf8555f2aa817156990301157'},
+ {n:'Kit 3 Caixas Organizadoras P/M/G',p:'97,40',de:'',s:'kit-3-caixas-organizadoras-de-madeira-pinus-p-m-g-decoracao-e-armazenamento-h4cbs',a:'2c38d2cd218fb63d4af2ff7e80bcbc4c-ad2fb5c689c7448e7f17256276650930',b:'7818d55249e8249041d94e073835ce3d-2547fbab9454e5ae2b17256276703928'},
+ {n:'Nicho Quadrado de Parede',p:'58,20',de:'',s:'nicho-quadrado-de-madeira',a:'nicho02-023854a7bc1735cabd17755871105163',b:'nicho-quadrado-compensado-repac-madeiras-pinus-30x15x30-sku-1060-1-3-2da22434f27f547bd017181049256421'},
+ {n:'Prateleira Montessoriana 64 cm',p:'60,90',de:'',s:'prateleira-montessoriana-de-parede-em-madeira-pinus',a:'repacc-c444d0cc49ba99ebd017755899479618',b:'e3d39c552dcd6026b02e2d211de19630-682a56420ee8c0078717186492717889'},
+ {n:'Sapateira Estante 3 Prateleiras',p:'103,90',de:'',s:'sapateira-ripada',a:'7-c2b72e6544b9e3a33b17375648206439',b:'815f256d587c31aa99f03ab5c893c42f-e337c8b705fac4f90d17176114859233'},
+ {n:'Estante Multiuso em Pinus Maciço',p:'155,90',de:'',s:'estante-multiuso-em-madeira-macica-pinus-3-prateleiras-organizadoras-e-decorativas-q1pz7',a:'1029-af50e8e2fe77e8293617370539339790',b:'f1adec0b098a51888755aff5f31378d0-62e3f7ab2bdca4e0e317189789587896'},
+ {n:'Cabide de Parede Redondo',p:'12,90',de:'',s:'cabide-de-parede-redondo-de-madeira-pinus',a:'br-11134207-7r98o-m9rd6k3t76de1c-bf075b939501b458ac17526832619709',b:'b6be86c2210b8b9affdc23c1c5a0ca6a-ab7b76f5d58a37bf9d17430074838126'}],
+compensados:[
+ {n:'Kit 10 Placas de Compensado 40x40',p:'89,90',de:'119,90',s:'10-placas-chapas-de-compensado-de-madeira-de-pinus-com-8mm-40x40',a:'compensado-40x40cm-pf072_2-5d9f588fcbb147c7d717265125398701',b:''},
+ {n:'7 Chapas de Compensado 30x35',p:'65,90',de:'89,90',s:'7-chapas-compensado-de-pinus-30358cm-placas-de-madeira-para-marcenaria-diy-e-projetos-criativos-yb7v4',a:'placa-de-compensado-30x35x8mm-sku-pf066-e744eb23d533c2a09d17265079985033',b:'placa-de-compensado-30x35x8mm-sku-pf066-3-16fd8ce52900ecfee717265079984120'},
+ {n:'10 Chapas de Compensado 25x25',p:'59,90',de:'99,99',s:'10-chapas-de-compensado-de-pinus-8mm-2525cm-placas-quadradas-para-projetos-criativos-e-moveis',a:'compensado-25x25x8mm-sku-pf068-3-cd626b0af2079dfd7817249311881911',b:'compensado-25x25x8mm-sku-pf068-4-9e56d09dfca7a67d4617249311882177'},
+ {n:'Kit 10 Placas de Compensado 16x100',p:'99,90',de:'147,90',s:'10-placas-chapas-de-compensados-madeira-de-pinus-natural-com-8mm-16x100cm',a:'compensado-16x100x8mmcm-sku-pf073-19ec6d9f89c036e17a17248567612534',b:'pratileira-3585e1ebedf14cafaa17615859377808'},
+ {n:'Bolacha de Pinus 20 cm',p:'21,90',de:'',s:'tabua-de-madeira-pinus-redonda-20cm-diametro',a:'8-a985e359ae8152412717461007053594',b:''},
+ {n:'Bolacha de Pinus 25 cm',p:'26,90',de:'',s:'tabua-de-madeira-pinus-redonda-25cm-diametro',a:'10-c6da7abff4ccfb132317461192482682',b:''},
+ {n:'Bolacha de Pinus 30 cm',p:'41,90',de:'',s:'bolacha-madeira-pinus-30cm-base-redonda-para-bolo-tabua-de-frios-servir-e-artesanato-rf3bw',a:'8-1e6c7980961bf6157917461236161003',b:''}]
+};
+
+// Cada dobra da home: fotos de ambiente que passam no slide da esquerda + produtos do carrossel
+const DOBRAS=[
+ {id:'d-ripas',cat:'ripas',eyebrow:'Ripas e painel ripado',titulo:'A parede que muda a sala',texto:'Ripas aparelhadas e placas prontas para cabeceira, painel de TV e bancada.',fotos:['!'+P.ripas[2].b,'!'+P.ripas[1].b,'!'+P.ripas[0].b,'!'+P.ripas[6].b],selo:'8 medidas',h:'Ripas para o seu projeto',lado:''},
+ {id:'d-jardim',cat:'jardim',eyebrow:'Linha Jardim',titulo:'Verde em qualquer canto',texto:'Cachepots com rodízio, treliças e painéis para jardim vertical.',fotos:['!'+P.jardim[2].b,'!'+P.jardim[8].b,P.jardim[6].a,P.jardim[7].a],selo:'Pinus e eucalipto',h:'Mais vendidos do jardim',lado:'inverte',link:'#categoria'},
+ {id:'d-presentes',cat:'presentes',eyebrow:'Presentes e vinhos',titulo:'Embalagem que vira presente',texto:'Caixas de vinho, cestas e bandejas para kits — no varejo e no atacado.',fotos:[P.presentes[2].a,P.presentes[5].a,P.presentes[0].a,P.presentes[3].a],selo:'Envio imediato',h:'Para presentear',lado:'',link:'#colecao'},
+ {id:'d-casa',cat:'casa',eyebrow:'Casa e organização',titulo:'Tudo no seu lugar',texto:'Caixotes, nichos, prateleiras e estantes em pinus natural.',fotos:[P.casa[4].a,P.casa[5].a,P.casa[6].a,P.casa[1].a],selo:'Pinus maciço',h:'Organize com madeira',lado:'inverte'},
+ {id:'d-compensados',cat:'compensados',eyebrow:'Compensados e bolachas',titulo:'Matéria-prima para criar',texto:'Chapas de compensado 8 mm e bolachas de pinus para artesanato e marcenaria.',fotos:[P.compensados[3].b,P.compensados[1].a,P.compensados[0].a],selo:'Até 40% off',h:'Para o ateliê e a marcenaria',lado:''},
+];
+
+// ===== Funções de montagem =====
+const $=id=>document.getElementById(id);
+const preco=s=>+s.replace('.','').replace(',','.');
+const SETA_E='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>';
+const SETA_D='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>';
+
+function cartao(x){
+  const pc=preco(x.p), off=x.de?Math.round((1-pc/preco(x.de))*100):0;
+  const parc=pc>=150?`ou 6x de R$${(pc/6).toFixed(2).replace('.',',')} sem juros`:`ou 3x de R$${(pc/3).toFixed(2).replace('.',',')}`;
+  return `<article class="card">
+    <a class="card-foto" href="${LOJA}${x.s}/" target="_blank" rel="noopener">
+      ${off?`<span class="desconto">-${off}%</span>`:''}${x.m?`<span class="tag-madeira">${x.m}</span>`:''}
+      <img loading="lazy" src="${foto(x.a)}" alt="${x.n}">${x.b?`<img loading="lazy" src="${foto(x.b)}" alt="">`:''}
+    </a>
+    <div class="card-corpo">
+      <a class="card-nome" href="${LOJA}${x.s}/" target="_blank" rel="noopener">${x.n}</a>
+      <div class="card-preco"><b>R$${x.p}</b>${x.de?`<s>R$${x.de}</s>`:''}</div>
+      <div class="card-parc">${parc}</div>
+      <div class="card-comprar"><button data-n="${x.n}" data-f="${x.a}">Adicionar</button></div>
+    </div></article>`;
+}
+
+// Slide de fotos que trocam sozinhas (usado nas dobras e no banner de categoria)
+function slideFotos(el,fotos,tempo=4200){
+  const box=el.querySelector('.fotos'), pts=el.querySelector('.vitrine-pontos');
+  // "!" na frente = foto com faixa de texto no topo: corta essa faixa
+  box.innerHTML=fotos.map((f,i)=>`<img ${i?'loading="lazy"':''} src="${foto(f.replace('!',''),1024)}" alt="" class="${i?'':'ativa'} ${f[0]==='!'?'corta':''}">`).join('');
+  pts.innerHTML=fotos.map((_,i)=>`<i class="${i?'':'ativo'}"></i>`).join('');
+  const imgs=[...box.children], is=[...pts.children]; let i=0;
+  const ir=n=>{imgs[i].classList.remove('ativa');is[i].classList.remove('ativo');i=(n+imgs.length)%imgs.length;imgs[i].classList.add('ativa');is[i].classList.add('ativo')};
+  let t=setInterval(()=>ir(i+1),tempo);
+  el.addEventListener('mouseenter',()=>clearInterval(t));
+  el.addEventListener('mouseleave',()=>{clearInterval(t);t=setInterval(()=>ir(i+1),tempo)});
+  is.forEach((p,k)=>p.style.cursor='pointer');
+}
+
+// Setas de um carrossel horizontal
+function ligarSetas(raiz){
+  const tr=raiz.querySelector('.trilho'), bs=raiz.querySelectorAll('.setas button');
+  if(!bs.length) return;
+  const passo=()=>tr.firstElementChild.getBoundingClientRect().width+16;
+  bs.forEach(b=>b.onclick=()=>tr.scrollBy({left:passo()*(+b.dataset.dir)*(innerWidth<640?1:2),behavior:'smooth'}));
+  const conferir=()=>{bs[0].disabled=tr.scrollLeft<4;bs[1].disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4};
+  tr.addEventListener('scroll',conferir,{passive:true}); conferir(); setTimeout(conferir,600);
+}
+
+// ---- 1. Carrossel principal ----
+(function(){
+  const tr=$('hero-trilho'), pts=$('hero-pontos'), hero=$('hero'), base=CDN+'themes/brasilia/';
+  tr.innerHTML=BANNERS.map(([pc,cel,link,alt],i)=>`<a class="hero-slide" href="${link}"><picture>
+    <source media="(max-width:640px)" srcset="${base}${cel}-1920-1920.webp"><img ${i?'loading="lazy"':'fetchpriority="high"'} src="${base}${pc}-1920-1920.webp" alt="${alt}"></picture></a>`).join('');
+  pts.innerHTML=BANNERS.map((_,i)=>`<button aria-label="Banner ${i+1}"><b></b></button>`).join('');
+  const bs=[...pts.children]; let i=0, t;
+  function ir(n){i=(n+BANNERS.length)%BANNERS.length;tr.style.transform=`translateX(${-i*100}%)`;
+    bs.forEach((b,k)=>{b.classList.remove('ativo');void b.offsetWidth;if(k===i)b.classList.add('ativo')});
+    clearTimeout(t); t=setTimeout(()=>ir(i+1),5500);}
+  bs.forEach((b,k)=>b.onclick=()=>ir(k));
+  hero.querySelector('.ant').onclick=()=>ir(i-1); hero.querySelector('.prox').onclick=()=>ir(i+1);
+  hero.addEventListener('mouseenter',()=>{clearTimeout(t);hero.classList.add('pausado')});
+  hero.addEventListener('mouseleave',()=>{hero.classList.remove('pausado');t=setTimeout(()=>ir(i+1),3000)});
+  // arrastar com o dedo
+  let x0=null; hero.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  hero.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)ir(i+(d<0?1:-1));x0=null});
+  ir(0);
+})();
+
+// ---- Avisos que giram no topo ----
+(function(){const ds=[...$('avisos').children];let i=0;setInterval(()=>{const a=ds[i];a.className='fora';i=(i+1)%ds.length;const b=ds[i];b.className='espera';void b.offsetWidth;b.className='';setTimeout(()=>a.className='espera',650)},4000)})();
+
+// ---- 2. Círculos de categoria ----
+$('circulos').innerHTML=[
+ ['Natal 2026','Presentes',P.presentes[0].a,'#colecao'],
+ ['Ripas','8 medidas',P.ripas[2].b,'#d-ripas'],
+ ['Painel ripado','Placas 50x50',P.ripas[4].b,'#d-ripas'],
+ ['Jardim','28 produtos',P.jardim[2].b,'#categoria'],
+ ['Vinhos','1, 2 e 3 garrafas',P.presentes[2].a,'#d-presentes'],
+ ['Bandejas','e cestas',P.presentes[5].a,'#d-presentes'],
+ ['Organização','Caixotes e nichos',P.casa[1].a,'#d-casa'],
+ ['Compensados','até 40% off',P.compensados[1].a,'#d-compensados'],
+].map(([n,s,f,l])=>`<a class="circulo" href="${l}"><div><img loading="lazy" src="${foto(f,240)}" alt=""></div>${n}<small>${s}</small></a>`).join('');
+
+// ---- 3. Dobras ----
+function montarDobra(d){
+  return `<section class="dobra ${d.lado} ${d.cat==='ripas'||d.cat==='compensados'?'':''}" id="${d.id}"><div class="wrap dobra-grade">
+    <a class="vitrine-slide" href="${d.link||'#'+d.id}">
+      <div class="fotos"></div><div class="vitrine-pontos"></div><span class="selo-cat">${d.selo}</span>
+      <div class="vitrine-texto"><span class="eyebrow">${d.eyebrow}</span><h2>${d.titulo}</h2><p>${d.texto}</p><span class="btn btn-claro">Ver categoria ${SETA_D}</span></div>
+    </a>
+    <div class="prateleira">
+      <div class="prateleira-topo"><div><span class="eyebrow">${P[d.cat].length} produtos</span><h3>${d.h}</h3></div>
+        <div class="setas"><button data-dir="-1" aria-label="Voltar">${SETA_E}</button><button data-dir="1" aria-label="Avançar">${SETA_D}</button></div></div>
+      <div class="trilho">${P[d.cat].map(cartao).join('')}</div>
+    </div></div></section>`;
+}
+$('dobras').innerHTML=DOBRAS.slice(0,3).map(montarDobra).join('');
+$('dobras-2').innerHTML=DOBRAS.slice(3).map(montarDobra).join('');
+DOBRAS.forEach(d=>{const el=$(d.id);slideFotos(el.querySelector('.vitrine-slide'),d.fotos);ligarSetas(el)});
+
+// ---- 4. Ofertas ----
+const ofertas=Object.values(P).flat().filter(x=>x.de).sort((a,b)=>(preco(b.de)-preco(b.p))/preco(b.de)-(preco(a.de)-preco(a.p))/preco(a.de));
+$('trilho-ofertas').innerHTML=ofertas.map(cartao).join('');
+$('ofertas').querySelector('.prateleira-topo').insertAdjacentHTML('beforeend','');
+(function(){const tr=$('trilho-ofertas');tr.closest('.prateleira').querySelector('.prateleira-topo').insertAdjacentHTML('beforeend',`<div class="setas"><button data-dir="-1" aria-label="Voltar">${SETA_E}</button><button data-dir="1" aria-label="Avançar">${SETA_D}</button></div>`);ligarSetas(tr.closest('.prateleira'))})();
+(function(){const bs=$('relogio').querySelectorAll('b');function t(){const a=new Date(),f=new Date(a);f.setHours(23,59,59,999);let s=Math.max(0,(f-a)/1000|0);const h=s/3600|0,m=(s%3600)/60|0,sg=s%60;bs[0].textContent=String(h).padStart(2,'0');bs[1].textContent=String(m).padStart(2,'0');bs[2].textContent=String(sg).padStart(2,'0')}t();setInterval(t,1000)})();
+
+// ---- Prévia 2: página de categoria (Jardim) ----
+(function(){
+  slideFotos($('cat-banner'),['!'+P.jardim[2].b,'!'+P.jardim[8].b,P.jardim[0].a,P.jardim[6].a],4800);
+  const subs=['Cachepots','Painéis e treliças','Jardineiras','Suportes e decks'];
+  const capa={'Cachepots':P.jardim[0].a,'Painéis e treliças':P.jardim[2].a,'Jardineiras':P.jardim[5].a,'Suportes e decks':P.jardim[6].a};
+  $('subcats').innerHTML=`<button class="subcat todos ativo" data-g="">Todos</button>`+subs.map(s=>`<button class="subcat" data-g="${s}"><img src="${foto(capa[s],100)}" alt="">${s}</button>`).join('');
+  let g='', m='', ord='rel';
+  function desenhar(){
+    let l=P.jardim.filter(x=>(!g||x.g===g)&&(!m||x.m===m));
+    if(ord==='menor') l=[...l].sort((a,b)=>preco(a.p)-preco(b.p));
+    if(ord==='maior') l=[...l].sort((a,b)=>preco(b.p)-preco(a.p));
+    $('grade-cat').innerHTML=l.map(cartao).join('')||'<p style="padding:20px;color:var(--tinta-2)">Nenhum produto com esse filtro.</p>';
+    $('contagem').textContent=`${l.length} ${l.length===1?'produto':'produtos'}`;
+  }
+  $('subcats').onclick=e=>{const b=e.target.closest('.subcat');if(!b)return;g=b.dataset.g;$('subcats').querySelectorAll('.subcat').forEach(x=>x.classList.toggle('ativo',x===b));desenhar()};
+  document.querySelectorAll('.pilula').forEach(b=>b.onclick=()=>{m=m===b.dataset.madeira?'':b.dataset.madeira;document.querySelectorAll('.pilula').forEach(x=>x.classList.toggle('ativo',x.dataset.madeira===m));desenhar()});
+  $('ordem').onchange=e=>{ord=e.target.value;desenhar()};
+  desenhar();
+})();
+
+// ---- Prévia 3: coleção Natal ----
+(function(){
+  $('col-mosaico').innerHTML=[[P.presentes[2].a,'Porta vinho triplo'],[P.presentes[5].a,'Cesta ripada'],[P.presentes[3].a,'Cesta gourmet']]
+    .map(([f,c],i)=>`<figure><img src="${foto(f,i?640:1024)}" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('');
+  $('trilho-colecao').innerHTML=P.presentes.map(cartao).join('');
+  ligarSetas($('col-produtos'));
+  // flocos caindo bem de leve
+  const c=$('flocos'), x=c.getContext('2d'); let W,H,fl=[];
+  function tam(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;fl=Array.from({length:Math.round(W/22)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.6,v:Math.random()*.4+.2,o:Math.random()*.5+.2}))}
+  tam(); addEventListener('resize',tam);
+  (function anda(){x.clearRect(0,0,W,H);for(const f of fl){f.y+=f.v;f.x+=Math.sin(f.y/40)*.2;if(f.y>H){f.y=-4;f.x=Math.random()*W}x.globalAlpha=f.o;x.fillStyle='#E9E1D3';x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}requestAnimationFrame(anda)})();
+})();
+
+// ---- Botão "Adicionar" (só demonstração, não compra de verdade) ----
+(function(){
+  let n=0,t; const ct=$('contador'), to=$('toast');
+  document.addEventListener('click',e=>{const b=e.target.closest('.card-comprar button');if(!b)return;
+    n++; ct.textContent=n; ct.classList.add('tem');
+    b.textContent='✓ No carrinho'; b.classList.add('ok'); setTimeout(()=>{b.textContent='Adicionar';b.classList.remove('ok')},1600);
+    to.querySelector('img').src=foto(b.dataset.f,100); to.querySelector('span').textContent=b.dataset.n;
+    to.classList.add('ver'); clearTimeout(t); t=setTimeout(()=>to.classList.remove('ver'),2400);
+  });
+})();
+
+// ---- Guia: marca em qual prévia o cliente está ----
+(function(){const ls=[...document.querySelectorAll('.guia a[data-alvo]')];addEventListener('scroll',()=>{let at='inicio';for(const id of ['categoria','colecao'])if($(id).getBoundingClientRect().top<innerHeight*.4)at=id;ls.forEach(a=>a.classList.toggle('ativo',a.dataset.alvo===at))},{passive:true})})();
+</script>
+</body>
+</html>
